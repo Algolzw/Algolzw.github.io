@@ -10,7 +10,6 @@ news:
   - ["Oct 2026", "I completed a research visit to **AMLAB** at the University of Amsterdam."]
   - ["Sep 2026", "Two papers accepted at **NeurIPS 2026**."]
   - ["Aug 2026", "One paper accepted by **Transactions on Machine Learning Research**."]
-  - ["Aug 2025", "Our [work on blind image super-resolution](https://doi.org/10.1109/TCSVT.2025.3545606) appeared in **IEEE TCSVT**."]
   - ["Jun 2025", "Two papers published in **Philosophical Transactions of the Royal Society A**."]
   - ["Nov 2024", "Named a **Top Reviewer** at NeurIPS 2024."]
   - ["Sep 2024", "One paper accepted at **NeurIPS 2024**."]

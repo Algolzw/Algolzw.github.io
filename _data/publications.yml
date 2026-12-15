@@ -26,14 +26,6 @@
   paper: "https://royalsocietypublishing.org/rsta/article/383/2299/20240358/234771/Taming-diffusion-models-for-image-restoration-a"
   summary: "We review how diffusion models are built and how they solve image restoration problems."
 
-- title: "Kernel Reformulation With Deep Constrained Least Squares for Blind Image Super-Resolution"
-  authors: "Ziwei Luo, Haibin Huang, Lei Yu, Youwei Li, Bing Zeng, Shuaicheng Liu"
-  venue: "IEEE TCSVT 2025"
-  topics: ["vision"]
-  image: "kernel-reformulation.svg"
-  paper: "https://doi.org/10.1109/TCSVT.2025.3545606"
-  summary: "We estimate the blur kernel in low-resolution space and combine the original and deblurred features to reduce artifacts during upsampling."
-
 - title: "Entropy-regularized Diffusion Policy with Q-Ensembles for Offline Reinforcement Learning"
   authors: "Ruoqi Zhang†, Ziwei Luo†, Jens Sjölund, Thomas B. Schön, Per Mattsson"
   venue: "NeurIPS 2024"
@@ -42,15 +34,6 @@
   paper: "https://arxiv.org/abs/2402.04080"
   code: "https://github.com/ruoqizzz/entropy-offlineRL"
   summary: "We use entropy regularization to encourage exploration and an ensemble of Q-functions to avoid overestimating the value of unfamiliar actions."
-
-- title: "Photo-Realistic Image Restoration in the Wild with Controlled Vision-Language Models"
-  authors: "Ziwei Luo, Fredrik K. Gustafsson, Zheng Zhao, Jens Sjölund, Thomas B. Schön"
-  venue: "CVPRW 2024"
-  topics: ["diffusion", "vision", "language"]
-  image: "wild-ir.svg"
-  paper: "https://openaccess.thecvf.com/content/CVPR2024W/NTIRE/papers/Luo_Photo-Realistic_Image_Restoration_in_the_Wild_with_Controlled_Vision-Language_Models_CVPRW_2024_paper.pdf"
-  code: "https://github.com/Algolzw/daclip-uir"
-  summary: "We train DA-CLIP on mixtures of blur, noise and compression artifacts, then use its image features to guide diffusion-based restoration of real photographs."
 
 - title: "Controlling Vision-Language Models for Multi-Task Image Restoration"
   authors: "Ziwei Luo, Fredrik K. Gustafsson, Zheng Zhao, Jens Sjölund, Thomas B. Schön"
