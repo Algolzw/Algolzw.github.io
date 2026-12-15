@@ -46,13 +46,15 @@ body { margin: 0; background: var(--bg); color: var(--text); font: 13.5px/1.67 "
   .probability { opacity: .42; }
 }
 @media (max-width: 700px) {
+  :root { --portrait-width: 206px; }
   .probability {
-    position: absolute; height: 310px; opacity: .82;
-    mask-image: linear-gradient(black 78%, transparent);
+    --side: min(165px, (100% - var(--portrait-width)) / 2);
+    position: absolute; height: 310px; opacity: .92; background-size: 21px 21px;
+    mask-image: linear-gradient(transparent 1%, black 25%, black 81%, transparent);
   }
-  .probability > div { width: clamp(165px, 42vw, 230px); }
-  .density { top: 65%; left: -62px; }
-  .diffusion { top: 43%; right: -60px; }
+  .probability > div { width: calc(var(--side) * 1.24); opacity: .73; }
+  .density { top: 213px; left: calc(50% - var(--portrait-width) / 2 - var(--side) * 1.16); }
+  .diffusion { top: 149px; right: calc(50% - var(--portrait-width) / 2 - var(--side) * 1.12); }
 }
 main, footer { width: min(740px, 90%); margin: auto; }
 a, .link { color: var(--link); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); }
@@ -178,7 +180,7 @@ dialog button { position: absolute; top: 6px; right: 6px; color: white; backgrou
   nav { padding: 3px; }
   nav a { flex: 1 0 auto; text-align: center; padding: 8px 0; font-size: clamp(11px, 3.1vw, 13px); }
   #about { display: block; }
-  .profile { width: 206px; margin: auto; }
+  .profile { width: var(--portrait-width); margin: auto; }
   .email { margin: 10px 0 2px; }
   h1 { text-align: center; margin: 18px 0 12px; font-size: 28px; }
   h2 { font-size: 21px; }

@@ -2,9 +2,12 @@
   const density = document.querySelector('.density canvas');
   const diffusion = document.querySelector('.diffusion canvas');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const mobile = matchMedia('(max-width: 700px)');
   const compact = matchMedia('(max-width: 980px)');
+  const background = document.querySelector('.probability');
   const tau = 2 * Math.PI;
   let ink, blue, teal, paper, ctx, frame, last = 0, time = 0;
+  let visible = true;
 
   function prepare(canvas) {
     const scale = Math.min(3, Math.max(canvas === density ? 2 : 1, devicePixelRatio * canvas.clientWidth / 320));
@@ -34,10 +37,13 @@
       stroke(c, [project(-3, i, 0), project(3, i, 0)], ink, .16, .7);
     }
     // Draw the back rows first, occluding the mesh behind the summit.
-    const row = y => Array.from({length: 37}, (_, i) => surface(i / 6 - 3, y));
+    const steps = mobile.matches ? 20 : 36;
+    const weight = mobile.matches ? 1.65 : .85;
+    const coord = i => i * 6 / steps - 3;
+    const row = y => Array.from({length: steps + 1}, (_, i) => surface(coord(i), y));
     let back = row(-3);
-    for (let j = 1; j <= 36; j++) {
-      const y = j / 6 - 3;
+    for (let j = 1; j <= steps; j++) {
+      const y = coord(j);
       const front = row(y);
       c.beginPath();
       for (const [x, v] of [...back, ...front.slice().reverse()]) c.lineTo(x, v);
@@ -51,12 +57,13 @@
       c.globalAlpha = .26;
       c.fill();
       for (let i = 0; i < front.length; i++) {
-        stroke(c, [back[i], front[i]], teal, .18 + .42 * Math.exp(-((i - 18) ** 2) / 110), .85);
+        stroke(c, [back[i], front[i]], teal, .18 + .42 * Math.exp(-(coord(i) ** 2) * 36 / 110), weight);
       }
-      stroke(c, front, blue, .19 + .49 * Math.exp(-y * y / 3), .85);
+      stroke(c, front, blue, .19 + .49 * Math.exp(-y * y / 3), weight);
       back = front;
     }
     stroke(c, [project(-3, 3, 0), project(3, 3, 0), project(3, -3, 0)], ink, .46);
+    if (mobile.matches) return;
     c.font = 'italic 15px Georgia, serif';
     c.globalAlpha = .8;
     c.fillStyle = ink;
@@ -214,6 +221,7 @@
   }));
 
   function drawDiffusion(t) {
+    const small = mobile.matches;
     const a = Math.cos(t * Math.PI / 2), s = Math.sin(t * Math.PI / 2);
     const mean = 1.36 * a;
     const sx = Math.hypot(.44 * a, s), sy = Math.hypot(.69 * a, s);
@@ -233,7 +241,7 @@
       const fraction = (level - profile[i - 1]) / (profile[i] - profile[i - 1]);
       return [((i - 1 + fraction) / 50 - 4) * scale, 0];
     };
-    for (let k = 1; k <= 10; k++) {
+    for (let k = 1; k <= 10; k += small ? 2 : 1) {
       const level = peak * Math.exp(-.5 * (k * .28) ** 2);
       let curve = [];
       for (let i = 0; i < profile.length; i++) {
@@ -251,36 +259,49 @@
           ctx.fill();
           ctx.strokeStyle = blue;
           ctx.globalAlpha = .46 - k * .032;
-          ctx.lineWidth = .85;
+          ctx.lineWidth = small ? 1.9 : .85;
           ctx.stroke();
           curve = [];
         }
       }
     }
-    for (const p of samples) {
+    const count = small ? 280 : samples.length;
+    for (let i = 0; i < count; i++) {
+      const p = samples[i];
       const x = a * (p.side * 1.36 + .44 * p.x) + s * p.ex;
       const y = a * .69 * p.y + s * p.ey;
       ctx.fillStyle = p.side === 1 ? blue : teal;
       ctx.globalAlpha = p.alpha;
       ctx.beginPath();
-      ctx.arc(x * scale, y * scale, p.radius, 0, tau);
+      ctx.arc(x * scale, y * scale, small ? .35 + 1.55 * p.radius : p.radius, 0, tau);
       ctx.fill();
     }
     ctx.restore();
   }
 
+  function drawFrame() {
+    drawOrbit();
+    drawDiffusion(.12 + .44 * (1 - Math.cos(tau * time / 26000)));
+  }
+
   function tick(now) {
-    if (now - last >= 50) {
-      time += Math.min(now - last, 100);
+    const interval = mobile.matches ? 1000 / 12 : 50;
+    if (now - last >= interval - .5) {
+      time += Math.min(now - last, 150);
       last = now;
-      drawOrbit();
-      drawDiffusion(.12 + .44 * (1 - Math.cos(tau * time / 26000)));
+      drawFrame();
     }
     frame = requestAnimationFrame(tick);
   }
 
-  function refresh() {
+  function updatePlayback() {
     cancelAnimationFrame(frame);
+    if (!visible || document.hidden || motion.matches || (compact.matches && !mobile.matches)) return;
+    last = performance.now();
+    frame = requestAnimationFrame(tick);
+  }
+
+  function refresh() {
     const dark = document.documentElement.dataset.theme === 'dark';
     paper = getComputedStyle(document.body).backgroundColor;
     ink = dark ? '#afcaea' : '#41628c';
@@ -295,14 +316,17 @@
     mesh.setTransform(scene.getTransform());
     mesh.lineJoin = mesh.lineCap = 'round';
     drawDensity(mesh);
-    drawOrbit();
     ctx = prepare(diffusion);
-    drawDiffusion(.22);
-    if (!document.hidden && !motion.matches && !compact.matches) frame = requestAnimationFrame(tick);
+    drawFrame();
+    updatePlayback();
   }
-  new ResizeObserver(refresh).observe(document.querySelector('.probability'));
+  new ResizeObserver(refresh).observe(background);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    updatePlayback();
+  }).observe(background);
   new MutationObserver(refresh).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
-  document.addEventListener('visibilitychange', refresh);
-  motion.addEventListener('change', refresh);
+  document.addEventListener('visibilitychange', updatePlayback);
+  motion.addEventListener('change', updatePlayback);
   refresh();
 })();
