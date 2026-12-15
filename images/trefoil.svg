@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="Trefoil knot">
+  <style>
+    @media (prefers-color-scheme: dark) {
+      #knot { stroke: white; }
+    }
+  </style>
   <defs>
-    <linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="8" y1="54" x2="52" y2="14">
-      <stop stop-color="#3654c6"/>
-      <stop offset=".52" stop-color="#166fd1"/>
-      <stop offset="1" stop-color="#0cb6ac"/>
-    </linearGradient>
     <mask id="crossings" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
       <rect width="64" height="64" fill="white"/>
       <g stroke="black" stroke-width="13">
@@ -20,7 +20,7 @@
       </g>
     </mask>
   </defs>
-  <g stroke="url(#ink)" stroke-width="9">
+  <g id="knot" stroke="black" stroke-width="9">
     <!-- Projection of x = 1.04 sin(t) + 2 sin(2t), y = 1.04 cos(t) - 2 cos(2t). -->
     <path mask="url(#crossings)" d="M32.0 27.46
       C40.43 27.46 48.72 30.78 53.57 35.71
