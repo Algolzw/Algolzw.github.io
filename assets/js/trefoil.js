@@ -1,6 +1,6 @@
 (() => {
   const still = document.querySelector('.logo img');
-  const animate = matchMedia('(min-width: 701px) and (prefers-reduced-motion: no-preference)');
+  const animate = matchMedia('(prefers-reduced-motion: no-preference)');
   const canvas = document.createElement('canvas');
   canvas.setAttribute('aria-hidden', 'true');
   canvas.width = canvas.height = Number(still.getAttribute('width')) * 4;

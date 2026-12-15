@@ -173,11 +173,10 @@ dialog button { position: absolute; top: 6px; right: 6px; color: white; backgrou
   #topics button { padding: 7px 10px; }
 }
 @media (max-width: 700px) {
-  header { height: 65px; margin-bottom: 15px; grid-template-columns: 1fr auto; gap: 4px; width: min(94%, 425px); }
-  .logo { display: none; }
-  nav { justify-content: space-around; padding: 3px; }
-  nav a { padding: 8px clamp(4px, 1.7vw, 12px); font-size: clamp(11px, 3.25vw, 13px); }
-  #theme { width: 39px; height: 39px; }
+  header { height: 65px; grid-template-columns: auto 1fr auto; gap: clamp(4px, 1.5vw, 8px); width: min(96%, 425px); }
+  .logo, #theme { width: 39px; height: 39px; }
+  nav { padding: 3px; }
+  nav a { flex: 1 0 auto; text-align: center; padding: 8px 0; font-size: clamp(11px, 3.1vw, 13px); }
   #about { display: block; }
   .profile { width: 206px; margin: auto; }
   .email { margin: 10px 0 2px; }
