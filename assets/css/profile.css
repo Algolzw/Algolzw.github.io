@@ -79,18 +79,14 @@ header > * { pointer-events: auto; }
   display: grid; place-items: center; justify-self: start;
   width: 41px; height: 41px; border-radius: 50%;
   background: linear-gradient(135deg, #ffffff38, #a8c6e717), #ffffff29;
-  border: 1px solid #c5d6e664;
-  box-shadow: inset 0 1px 1px #ffffff80, 0 3px 12px #183e6c08;
   -webkit-backdrop-filter: blur(9px) saturate(145%);
   backdrop-filter: blur(9px) saturate(145%);
 }
 [data-theme="dark"] .logo {
   background: linear-gradient(135deg, #b1d6ff10, #7497c208), #101e3040;
-  border-color: #b7d6ff22;
-  box-shadow: inset 0 1px 1px #ffffff10, 0 3px 12px #0001;
 }
-.logo img { transform: translateY(-1px); filter: brightness(0); }
-[data-theme="dark"] .logo img { filter: brightness(0) invert(1); }
+.logo :is(img, canvas) { width: 29px; height: 29px; transform: translateY(-1px); filter: brightness(0); }
+[data-theme="dark"] .logo :is(img, canvas) { filter: brightness(0) invert(1); }
 nav, #theme, #topics, #more {
   border: 1px solid var(--line); border-radius: 30px; box-shadow: var(--shadow);
   background: var(--glass); -webkit-backdrop-filter: blur(15px); backdrop-filter: blur(15px);
