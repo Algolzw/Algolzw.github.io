@@ -10,7 +10,7 @@
   <meta property="og:image" content="{{ site.author.avatar | absolute_url }}">
   <meta property="og:url" content="{{ '/' | absolute_url }}">
   <title>{{ site.title }} | {{ site.author.name_zh }}</title>
-  <link rel="icon" href="/images/self-32x32.png">
+  {% include favicon.html %}
   <link rel="stylesheet" href="/assets/css/academicons.css">
   <link rel="stylesheet" href="/assets/css/profile.css?v={{ site.time | date: '%s' }}">
   <script>
