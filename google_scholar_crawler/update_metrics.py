@@ -14,11 +14,20 @@ def fetch(url):
 
 def citations():
     url = "https://scholar.google.com/citations?user=3WQTKocAAAAJ&hl=en"
-    # The first numeric column on the Citations row is the all-time total.
-    match = re.search(rb'>Citations</a>\s*</td>\s*<td class="gsc_rsb_std">([\d,]+)</td>', fetch(url))
-    if not match:
-        raise ValueError("Missing Google Scholar citation total")
-    return int(match[1].replace(b",", b""))
+    page = fetch(url)
+    # The first statistics cell is the all-time count, regardless of UI language.
+    cell = re.search(rb'<td\b[^>]*\bgsc_rsb_std\b[^>]*>(.*?)</td>', page, re.S | re.I)
+    if not cell:
+        lower = page.lower()
+        if b"captcha" in lower or b"unusual traffic" in lower:
+            raise ValueError("Google Scholar requested human verification")
+        if b"consent.google" in lower:
+            raise ValueError("Google returned a consent page")
+        raise ValueError(f"No Scholar statistics table in response ({len(page)} bytes)")
+    value = re.sub(rb"<[^>]+>|&nbsp;|[,\s]", b"", cell[1])
+    if not value.isdigit():
+        raise ValueError("Invalid Google Scholar citation total")
+    return int(value)
 
 
 def stars():
