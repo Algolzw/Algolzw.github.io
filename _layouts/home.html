@@ -77,7 +77,13 @@
       </ul>
     </section>
     <section id="research">
-      <div class="heading"><h2>Publications</h2><a href="{{ site.author.googlescholar }}">Google Scholar ↗</a></div>
+      <div class="heading">
+        <h2>Publications</h2>
+        <div class="publication-links">
+          <a href="{{ site.author.googlescholar }}">Google Scholar ↗</a>
+          <a href="https://github.com/{{ site.author.github }}">GitHub ↗</a>
+        </div>
+      </div>
       <div id="topics" role="group" aria-label="Filter publications" hidden>
         {% for topic in page.topics %}<button data-topic="{{ topic[0] }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ topic[1] }} <small></small></button>{% endfor %}
       </div>
