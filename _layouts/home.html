@@ -64,6 +64,7 @@
           </div>
         </div>
         <a class="email" href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
+        <p class="interests">{{ page.research_interests | join: ' ⋅ ' | xml_escape }}</p>
         <div class="location">{{ site.author.location }} <time id="clock"></time></div>
       </div>
       <div class="bio">

@@ -1,5 +1,6 @@
 ---
 layout: home
+research_interests: ["Machine Learning", "Diffusion"]
 permalink: /
 redirect_from:
   - /about/

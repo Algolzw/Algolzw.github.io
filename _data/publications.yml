@@ -38,7 +38,7 @@
 - title: "Controlling Vision-Language Models for Multi-Task Image Restoration"
   authors: "Ziwei Luo, Fredrik K. Gustafsson, Zheng Zhao, Jens Sjölund, Thomas B. Schön"
   venue: "ICLR 2024"
-  topics: ["vision", "language"]
+  topics: ["vision", "language", "diffusion"]
   image: "da-clip.png"
   paper: "https://arxiv.org/abs/2310.01018"
   project: "/daclip-uir/"

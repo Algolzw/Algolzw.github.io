@@ -66,7 +66,7 @@ h1, h2 {
   letter-spacing: -.032em; line-height: 1.22;
 }
 h1 { font-size: 32px; }
-h1 span { font-family: "Songti SC", serif; font-size: .51em; font-weight: 500; letter-spacing: .08em; margin-left: 8px; color: var(--muted); white-space: nowrap; }
+h1 span { font-family: "Songti SC", serif; font-size: .51em; vertical-align: .12em; font-weight: 500; letter-spacing: .08em; margin-left: 8px; color: var(--muted); white-space: nowrap; }
 h2 { font-size: 23px; margin-bottom: 14px; }
 h3 { font-size: 14.5px; line-height: 1.45; letter-spacing: -.02em; }
 svg { display: block; width: 20px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linejoin: round; stroke-linecap: round; }
@@ -97,10 +97,24 @@ nav a:hover, nav a[aria-current], #topics button:hover, #topics [aria-pressed=tr
 #theme { justify-self: end; width: 41px; height: 41px; display: grid; place-items: center; color: var(--ink); }
 #theme[aria-pressed=false] svg:last-child, #theme[aria-pressed=true] svg:first-child { display: none; }
 section + section { margin-top: 35px; }
-#about { display: grid; grid-template-columns: 218px 1fr; gap: 42px; align-items: start; }
+#about { display: grid; grid-template-columns: 218px 1fr; gap: 42px; align-items: center; }
 .profile { text-align: center; font-size: 12.75px; }
 .portrait { position: relative; }
 .portrait img { width: 100%; height: auto; display: block; border-radius: 21px; }
+/* Keep the coastal photo intact and frame the face and hand above the links. */
+.portrait:has(> img[src$="/ziwei-coast.webp"]) {
+  aspect-ratio: 1; overflow: hidden; border-radius: 21px; isolation: isolate;
+}
+.portrait:has(> img[src$="/ziwei-coast.webp"]) > img {
+  position: absolute; left: -31.2%; top: -89.24%; width: 201.84%; border-radius: 0;
+}
+.portrait:has(> img[src$="/ziwei-coast.webp"])::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 10% 5.5% at 52% 23%, #ffdab91a 12%, transparent),
+    radial-gradient(ellipse 7% 9% at 56.5% 33%, #ffdab91a 15%, transparent);
+  mix-blend-mode: screen;
+}
 .contacts {
   position: absolute; bottom: 13px; left: 50%; transform: translateX(-50%); padding: 3px 6px;
   display: flex; border: 1px solid #ffffff65; border-radius: 30px; background: #24374a77;
@@ -112,6 +126,7 @@ section + section { margin-top: 35px; }
 .linkedin::before { font: 17px Brands; content: "\f08c"; }
 .github::before { font: 17px Brands; content: "\f09b"; }
 .email { display: inline-block; margin: 10px 0 3px; font-weight: 500; }
+.profile .interests { color: var(--ink); font-weight: 600; margin-bottom: 2px; }
 .location { font-size: 12px; color: var(--muted); }
 time { font-variant-numeric: tabular-nums; }
 time:not(:empty)::before { content: " · "; }
