@@ -6,8 +6,9 @@
 # `jekyll serve`. If you change this file, please restart the server process.
 
 # Site Settings
+url                      : "https://algolzw.github.io"
 title                    : "Ziwei Luo"
-description              : "Focusing on Computer Vision, Machine Learning, and Reinforcement Learning. ziwei.luo@it.uu.se"
+description              : "Ziwei Luo, PhD student in Machine Learning at Uppsala University. Research on probabilistic deep learning and diffusion models for images and language."
 repository               : "Algolzw/Algolzw.github.io"
 google_scholar_stats_use_cdn : true
 
@@ -22,6 +23,7 @@ baidu_site_verification  :  # get baidu_site_verification from https://ziyuan.ba
 # Site Author
 author:
   name             : "Ziwei Luo (罗梓巍)"
+  name_zh          : "罗梓巍"
   avatar           : "images/self-colored.jpg"
   bio              : "PhD Student in ML at Uppsala University"
   location         : "Uppsala, Sweden"
@@ -43,7 +45,7 @@ author:
   instagram        :
   impactstory      : # e.g., "https://profiles.impactstory.org/u/xxxx-xxxx-xxxx-xxxx"
   lastfm           :
-  linkedin         : # e.g., "linkedin username"
+  linkedin         : "ziwei-luo-56a25b272"
   dblp             : "https://dblp.org/pid/166/7005.html"
   orcid            : # e.g., "https://orcid.org/xxxx"
   pinterest        :
@@ -51,7 +53,7 @@ author:
   stackoverflow    : # http://stackoverflow.com/users/123456/username
   steam            :
   tumblr           :
-  twitter          : 
+  twitter          : "ZiweiRo"
   vine             :
   weibo            :
   xing             :

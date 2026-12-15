@@ -10,24 +10,6 @@
     try { localStorage.setItem('profile-theme', root.dataset.theme); } catch {}
   };
 
-  // A scheduled Action publishes the latest counts independently of the site.
-  // Leave the build-time values in place if the data branch is unavailable.
-  const badges = $('.metrics[data-source]');
-  if (badges) {
-    fetch(badges.dataset.source, {cache: 'no-cache'})
-      .then(response => {
-        if (!response.ok) throw new Error('Metrics unavailable');
-        return response.json();
-      })
-      .then(counts => {
-        for (const badge of badges.querySelectorAll('[data-count]')) {
-          const count = counts[badge.dataset.count];
-          if (Number.isSafeInteger(count) && count >= 0) badge.textContent = count;
-        }
-      })
-      .catch(() => {}); // Offline and first deployment use the static fallback.
-  }
-
   const clock = new Intl.DateTimeFormat('en-GB', {
     timeZone: 'Europe/Stockholm', hour: '2-digit', minute: '2-digit'
   });

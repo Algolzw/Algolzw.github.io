@@ -27,7 +27,7 @@
   summary: "We review how diffusion models are built and how they solve image restoration problems."
 
 - title: "Entropy-regularized Diffusion Policy with Q-Ensembles for Offline Reinforcement Learning"
-  authors: "Ruoqi Zhang$^\\dagger$, Ziwei Luo$^\\dagger$, Jens Sjölund, Thomas B. Schön, Per Mattsson"
+  authors: "Ruoqi Zhang†, Ziwei Luo†, Jens Sjölund, Thomas B. Schön, Per Mattsson"
   venue: "NeurIPS 2024"
   topics: ["diffusion", "rl"]
   image: "diffusion-policy.png"
@@ -42,6 +42,7 @@
   image: "da-clip.png"
   paper: "https://arxiv.org/abs/2310.01018"
   project: "/daclip-uir/"
+  tweet: "https://x.com/dreamingtulpa/status/1711711279130231173?a=xcM1qAnNvKOkD2CQc7A&s=20"
   code: "https://github.com/Algolzw/daclip-uir"
   summary: "DA-CLIP identifies image degradations and adapts a frozen CLIP encoder to guide restoration across multiple tasks."
 
@@ -61,6 +62,7 @@
   topics: ["diffusion", "vision"]
   image: "refusion.png"
   paper: "https://arxiv.org/abs/2304.08291"
+  tweet: "https://x.com/_akhaliq/status/1648138924374589440?a=pnFXxNCZXVOcb7FUug4&s=20"
   code: "https://github.com/Algolzw/image-restoration-sde"
   summary: "Refusion restores large images in latent space. It ranked first on perceptual scores in the 2023 NTIRE Shadow Removal Challenge."
 
