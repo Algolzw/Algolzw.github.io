@@ -17,6 +17,7 @@
     try { document.documentElement.dataset.theme = localStorage.getItem('profile-theme') || 'light' } catch {}
   </script>
   <script defer src="/assets/js/profile.js?v={{ site.time | date: '%s' }}"></script>
+  <script defer src="/assets/js/tagline.js?v={{ site.time | date: '%s' }}"></script>
   <script defer src="/assets/js/diffusion.js?v={{ site.time | date: '%s' }}"></script>
   <script defer src="/assets/js/trefoil.js?v={{ site.time | date: '%s' }}"></script>
   {% if jekyll.environment == 'production' and site.google_analytics_id %}
@@ -69,7 +70,7 @@
       </div>
       <div class="bio">
         <h1>{{ site.title }} <span lang="zh">{{ site.author.name_zh }}</span></h1>
-        {% if page.tagline %}<p class="tagline">{{ page.tagline | xml_escape }}</p>{% endif %}
+        {% if page.tagline %}<p class="tagline"><span>{{ page.tagline | xml_escape }}</span></p>{% endif %}
         {{ content }}
       </div>
     </section>
