@@ -133,6 +133,10 @@ section + section { margin-top: 35px; }
 time { font-variant-numeric: tabular-nums; }
 time:not(:empty)::before { content: " · "; }
 .bio p { margin-top: 12px; }
+.bio .tagline {
+  margin-top: 4px; color: var(--muted);
+  font: italic 16px/1.4 "Iowan Old Style", Georgia, serif;
+}
 .bio a { font-weight: 500; }
 .heading, footer { display: flex; align-items: baseline; justify-content: space-between; font-size: 12.75px; font-weight: 600; }
 #research .heading { flex-wrap: wrap; column-gap: 10px; }
@@ -182,7 +186,8 @@ dialog button { position: absolute; top: 6px; right: 6px; color: white; backgrou
   #about { display: block; }
   .profile { width: var(--portrait-width); margin: auto; }
   .email { margin: 10px 0 2px; }
-  h1 { text-align: center; margin: 18px 0 12px; font-size: 28px; }
+  h1 { text-align: center; margin: 18px 0 0; font-size: 28px; }
+  .bio .tagline { text-align: center; font-size: 15px; }
   h2 { font-size: 21px; }
   body { font-size: 13.5px; }
   section + section { margin-top: 34px; }

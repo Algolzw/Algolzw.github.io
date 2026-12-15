@@ -69,6 +69,7 @@
       </div>
       <div class="bio">
         <h1>{{ site.title }} <span lang="zh">{{ site.author.name_zh }}</span></h1>
+        {% if page.tagline %}<p class="tagline">{{ page.tagline | xml_escape }}</p>{% endif %}
         {{ content }}
       </div>
     </section>
