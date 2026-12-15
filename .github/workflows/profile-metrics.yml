@@ -1,0 +1,63 @@
+name: Update profile metrics
+
+'on':
+  schedule:
+    - cron: '17 23 * * *' # 07:17 in China
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - .github/workflows/profile-metrics.yml
+      - google_scholar_crawler/update_metrics.py
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-metrics
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: |
+            _data
+            google_scholar_crawler
+      - name: Restore last published counts
+        run: |
+          branch=$(git ls-remote --heads origin refs/heads/profile-metrics)
+          if [ -n "$branch" ]; then
+            git fetch --depth=1 origin refs/heads/profile-metrics
+            git show FETCH_HEAD:metrics.json > _data/profile_metrics.json
+            echo "METRICS_PARENT=$(git rev-parse FETCH_HEAD)" >> "$GITHUB_ENV"
+          fi
+      - name: Refresh citations and stars
+        id: counts
+        continue-on-error: true
+        run: python3 google_scholar_crawler/update_metrics.py
+      - name: Publish only the JSON file when counts change
+        shell: bash
+        run: |
+          blob=$(git hash-object -w _data/profile_metrics.json)
+          tree=$(printf '100644 blob %s\tmetrics.json\n' "$blob" | git mktree)
+          parents=()
+          if [[ -n "$METRICS_PARENT" ]]; then
+            if [[ "$tree" == "$(git rev-parse "$METRICS_PARENT^{tree}")" ]]; then
+              echo "Counts unchanged."
+              exit 0
+            fi
+            parents=(-p "$METRICS_PARENT")
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          commit=$(git commit-tree "$tree" "${parents[@]}" -m "Refresh profile metrics")
+          git push origin "$commit:refs/heads/profile-metrics"
+      - name: Report any failed source after publishing available counts
+        if: steps.counts.outcome == 'failure'
+        run: |
+          echo "::error::Some counts could not be refreshed. Check the refresh step."
+          exit 1

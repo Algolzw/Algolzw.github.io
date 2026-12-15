@@ -1,0 +1,166 @@
+---
+layout: null
+permalink: /preview/
+sitemap: false
+news:
+  - ["Sep 2026", "Two papers accepted at **NeurIPS 2026**."]
+  - ["Aug 2026", "One paper accepted by **Transactions on Machine Learning Research**."]
+  - ["Jun 2025", "Two papers published in **Philosophical Transactions of the Royal Society A**."]
+  - ["Nov 2024", "Named a **Top Reviewer** at NeurIPS 2024."]
+  - ["Sep 2024", "One paper accepted at **NeurIPS 2024**."]
+  - ["Jan 2024", "One paper accepted at **ICLR 2024**."]
+  - ["Apr 2023", "One paper accepted at **ICML 2023**."]
+  - ["Apr 2022", "We won the real-world track of the **NTIRE Burst Super-Resolution Challenge**."]
+  - ["Mar 2022", "One paper accepted at **CVPR 2022**."]
+topics:
+  all: All
+  diffusion: Diffusion
+  vision: Computer Vision
+  language: Language
+  rl: Reinforcement Learning
+experience:
+  - ["Sep 2022 – Present", "Uppsala University", "PhD student in Machine Learning", "https://www.uu.se/en"]
+  - ["Aug 2026 – Nov 2026", "University of Amsterdam", "Visiting PhD student, AMLAB"]
+  - ["Jul 2021 – Jul 2022", "Megvii Technology", "Research Assistant with Shuaicheng Liu", "https://megvii.com/"]
+  - ["Sep 2018 – Jun 2021", "Chengdu University of Information Technology", "Master of Engineering, advised by Jing Hu"]
+  - ["Sep 2011 – Jun 2015", "Hebei University of Technology", "Bachelor’s degree"]
+projects:
+  - ["/sr-smc/", "SR-SMC", "Self-rewarding sampling for language models"]
+  - ["/fod/", "FoD", "State-dependent diffusion for image restoration"]
+  - ["/daclip-uir/", "DA-CLIP", "Vision-language guidance for image restoration"]
+  - ["/ir-sde/", "IR-SDE", "Mean-reverting stochastic differential equations"]
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>{{ site.title }} | 罗梓巍</title>
+  <link rel="icon" href="/images/self-32x32.png">
+  <link rel="stylesheet" href="/assets/css/academicons.css">
+  <link rel="stylesheet" href="/assets/css/profile.css">
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem('profile-theme') || 'light' } catch {}
+  </script>
+  <script defer src="/assets/js/profile.js"></script>
+  <script defer src="/assets/js/whales.js"></script>
+</head>
+<body>
+  <canvas id="whales" aria-hidden="true"></canvas>
+  <header>
+    <a class="logo" href="#about" aria-label="Ziwei Luo home">ZL<span>.</span></a>
+    <nav aria-label="Main">
+      <a href="#about" aria-current="location">About</a>
+      <a href="#research">Research</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+    </nav>
+    <button id="theme" aria-label="Dark mode" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+  </header>
+  <main>
+    <section id="about">
+      <div class="profile">
+        <div class="portrait">
+          <img src="/{{ site.author.avatar }}" alt="Ziwei Luo" width="218" height="218">
+          <div class="contacts">
+            <a href="mailto:{{ site.author.email }}" aria-label="Email" title="Email"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg></a>
+            <a href="{{ site.author.googlescholar }}" aria-label="Google Scholar" title="Google Scholar"><i class="ai ai-google-scholar"></i></a>
+            <a href="https://github.com/{{ site.author.github }}" aria-label="GitHub" title="GitHub"><i class="github"></i></a>
+            <a href="https://x.com/ZiweiRo" aria-label="Twitter / X" title="Twitter / X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h5.5L21 21h-5.5ZM4 21l6.7-7.7M13.5 10 20 3"/></svg></a>
+            <a href="https://www.linkedin.com/in/ziwei-luo-56a25b272/" aria-label="LinkedIn" title="LinkedIn"><i class="linkedin" aria-hidden="true"></i></a>
+            <a href="{{ site.author.dblp }}" aria-label="DBLP" title="DBLP"><i class="ai ai-dblp"></i></a>
+          </div>
+        </div>
+        <a class="email" href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
+        <div class="metrics"{% if jekyll.environment == 'production' %} data-source="https://raw.githubusercontent.com/{{ site.repository }}/profile-metrics/metrics.json"{% endif %}>
+          <a href="{{ site.author.googlescholar }}" title="Google Scholar citations">
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 9 12 2l11 7-11 7zM5 14v4q7 6 14 0v-4l-7 4z"/></svg>citations</span>
+            <b data-count="citations">{{ site.data.profile_metrics.citations }}</b>
+          </a>
+          <a href="https://github.com/{{ site.author.github }}?tab=repositories" title="Stars received across public GitHub repositories">
+            <span><i class="github" aria-hidden="true"></i>stars</span>
+            <b data-count="stars">{{ site.data.profile_metrics.stars }}</b>
+          </a>
+        </div>
+        <div class="location">{{ site.author.location }} <time id="clock"></time></div>
+      </div>
+      <div class="bio">
+        <h1>{{ site.title }} <span lang="zh">罗梓巍</span></h1>
+        <p>I’m a PhD student in Machine Learning at <a href="https://www.uu.se/en">Uppsala University</a>, supervised by <a href="https://user.it.uu.se/~thosc112/">Thomas Schön</a> and co-supervised by <a href="https://jsjol.github.io/">Jens Sjölund</a> and <a href="https://www.fregu856.com/">Fredrik K. Gustafsson</a>.</p>
+        <p>I study <strong>probabilistic deep learning</strong> for computer vision and language modeling. My recent work explores how diffusion models can restore degraded images, generate text, and learn policies from offline data.</p>
+        <p>Previously, I worked with <a href="http://www.liushuaicheng.org/">Shuaicheng Liu</a> at Megvii. During my master’s with <a href="https://jsjxy.cuit.edu.cn/info/1063/1806.htm">Jing Hu</a>, I worked on image registration using reinforcement learning with <a href="https://scholar.google.com/citations?user=jUWx8fcAAAAJ">Xin Wang</a> and <a href="https://cse.buffalo.edu/~siweilyu/">Siwei Lyu</a>.</p>
+      </div>
+    </section>
+    <section id="news">
+      <div class="heading"><h2>News</h2><button class="link" id="news-toggle" aria-controls="updates" aria-expanded="false" hidden>All news</button></div>
+      <ul id="updates">
+        {% for item in page.news %}<li><span>{{ item[0] }}</span>{{ item[1] | markdownify }}</li>{% endfor %}
+      </ul>
+    </section>
+    <section id="research">
+      <div class="heading"><h2>Publications</h2><a href="{{ site.author.googlescholar }}">Google Scholar ↗</a></div>
+      <div id="topics" role="group" aria-label="Filter publications" hidden>
+        {% for topic in page.topics %}<button data-topic="{{ topic[0] }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ topic[1] }} <small></small></button>{% endfor %}
+      </div>
+      <div id="papers">
+        {% for pub in site.data.publications %}
+        <article data-topics="{{ pub.topics | join: ' ' }}">
+          {% if pub.image %}
+          <a class="figure" href="/images/{{ pub.image }}" aria-label="Enlarge figure for {{ pub.title | xml_escape }}"><img src="/images/{{ pub.image }}" loading="lazy" alt="{{ pub.title | xml_escape }}"></a>
+          {% endif %}
+          <div>
+            <h3><a href="{{ pub.paper }}">{{ pub.title }}</a> <span class="venue">{{ pub.venue }}</span></h3>
+            <p class="authors">{{ pub.authors | replace: 'Ziwei Luo', '<strong>Ziwei Luo</strong>' }}</p>
+            <div class="resources">
+              <a href="{{ pub.paper }}">Paper</a>
+              {% if pub.code %}<a href="{{ pub.code }}">Code</a>{% endif %}
+              {% if pub.project %}<a href="{{ pub.project }}">Project</a>{% endif %}
+            </div>
+            {% if pub.summary %}<p>{{ pub.summary }}</p>{% endif %}
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      <button id="more" aria-controls="papers" aria-expanded="false" hidden></button>
+    </section>
+    <section id="experience">
+      <h2>Experience &amp; Education</h2>
+      <ul class="timeline">
+        {% for item in page.experience %}
+        <li><span>{{ item[0] }}</span><div><h3>{% if item[3] %}<a href="{{ item[3] }}">{{ item[1] }}</a>{% else %}{{ item[1] }}{% endif %}</h3>{{ item[2] }}</div></li>
+        {% endfor %}
+      </ul>
+    </section>
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="grid">
+        {% for project in page.projects %}<a href="{{ project[0] }}"><strong>{{ project[1] }} ↗</strong>{{ project[2] }}</a>{% endfor %}
+      </div>
+    </section>
+    <section id="service">
+      <h2>Service &amp; Teaching</h2>
+      <dl>
+        <dt>Journal reviewer</dt><dd>TPAMI, IJCV, TIP, TCSVT</dd>
+        <dt>Conference reviewer</dt><dd>CVPR, NeurIPS and ICLR (2024–2026), IROS (2022)</dd>
+        <dt>Teaching assistant</dt><dd>Deep Learning, Advanced Probabilistic Machine Learning and Statistical Machine Learning at Uppsala University. Foundations of Computer Science at Chengdu University of Information Technology.</dd>
+      </dl>
+    </section>
+    <section id="awards">
+      <h2>Honors &amp; Awards</h2>
+      <ul>
+        <li><span>2023</span><p>Second place in the NTIRE Shadow Removal Challenge, first on perceptual scores</p></li>
+        <li><span>2021, 2022</span><p>Winner of the NTIRE Burst Super-Resolution Challenge, real-world track</p></li>
+        <li><span>2021</span><p>Outstanding Graduate and Award of Scientific Thesis Excellence, Chengdu University of Information Technology</p></li>
+        <li><span>2020</span><p>First Prize Scholarship, Chengdu University of Information Technology</p></li>
+        <li><span>2020</span><p>National Scholarship, China</p></li>
+      </ul>
+    </section>
+  </main>
+  <footer><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a><a href="#about">Back to top ↑</a></footer>
+  <dialog aria-label="Publication figure"><form method="dialog"><button aria-label="Close">×</button></form><img alt=""></dialog>
+</body>
+</html>

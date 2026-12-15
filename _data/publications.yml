@@ -1,0 +1,119 @@
+- title: "Self-Rewarding Sequential Monte Carlo for Masked Diffusion Language Models"
+  authors: "Ziwei Luo, Ziqi Jin, Lei Wang, Lidong Bing, Thomas B. Schön"
+  venue: "NeurIPS 2026"
+  topics: ["diffusion", "language"]
+  image: "sr-smc.jpg"
+  paper: "https://arxiv.org/abs/2602.01849"
+  project: "/sr-smc/"
+  code: "https://github.com/Algolzw/self-rewarding-smc"
+  summary: "We use a diffusion model’s confidence across the sampling trajectory to guide text generation without a separate reward model."
+
+- title: "Efficient Image Restoration with State-Dependent Forward Diffusion"
+  authors: "Ziwei Luo, Fredrik K. Gustafsson, Jens Sjölund, Thomas B. Schön"
+  venue: "TMLR 2026"
+  topics: ["diffusion", "vision"]
+  image: "fod.jpg"
+  paper: "https://openreview.net/forum?id=Eq9k6Va3hY"
+  project: "/fod/"
+  code: "https://github.com/Algolzw/FoD"
+  summary: "Adding mean reversion to both drift and diffusion lets a single process restore images across different degradation levels."
+
+- title: "Taming diffusion models for image restoration: a review"
+  authors: "Ziwei Luo, Fredrik K. Gustafsson, Zheng Zhao, Jens Sjölund, Thomas B. Schön"
+  venue: "Philosophical Transactions A 2025"
+  topics: ["diffusion", "vision"]
+  image: "diffusion-review.jpg"
+  paper: "https://royalsocietypublishing.org/rsta/article/383/2299/20240358/234771/Taming-diffusion-models-for-image-restoration-a"
+  summary: "We review how diffusion models are built and how they solve image restoration problems."
+
+- title: "Entropy-regularized Diffusion Policy with Q-Ensembles for Offline Reinforcement Learning"
+  authors: "Ruoqi Zhang$^\\dagger$, Ziwei Luo$^\\dagger$, Jens Sjölund, Thomas B. Schön, Per Mattsson"
+  venue: "NeurIPS 2024"
+  topics: ["diffusion", "rl"]
+  image: "diffusion-policy.png"
+  paper: "https://arxiv.org/abs/2402.04080"
+  code: "https://github.com/ruoqizzz/entropy-offlineRL"
+  summary: "We combine a diffusion policy with entropy regularization and an ensemble of Q-functions for offline reinforcement learning."
+
+- title: "Controlling Vision-Language Models for Multi-Task Image Restoration"
+  authors: "Ziwei Luo, Fredrik K. Gustafsson, Zheng Zhao, Jens Sjölund, Thomas B. Schön"
+  venue: "ICLR 2024"
+  topics: ["vision", "language"]
+  image: "da-clip.png"
+  paper: "https://arxiv.org/abs/2310.01018"
+  project: "/daclip-uir/"
+  code: "https://github.com/Algolzw/daclip-uir"
+  summary: "DA-CLIP identifies image degradations and adapts a frozen CLIP encoder to guide restoration across multiple tasks."
+
+- title: "Image Restoration with Mean-Reverting Stochastic Differential Equations"
+  authors: "Ziwei Luo, Fredrik K. Gustafsson, Zheng Zhao, Jens Sjölund, Thomas B. Schön"
+  venue: "ICML 2023"
+  topics: ["diffusion", "vision"]
+  image: "ir-sde.png"
+  paper: "https://arxiv.org/abs/2301.11699"
+  project: "/ir-sde/"
+  code: "https://github.com/Algolzw/image-restoration-sde"
+  summary: "We train a mean-reverting stochastic process to reverse image degradation using a maximum likelihood objective."
+
+- title: "Refusion: Enabling Large-Size Realistic Image Restoration with Latent-Space Diffusion Models"
+  authors: "Ziwei Luo, Fredrik K. Gustafsson, Zheng Zhao, Jens Sjölund, Thomas B. Schön"
+  venue: "CVPRW 2023"
+  topics: ["diffusion", "vision"]
+  image: "refusion.png"
+  paper: "https://arxiv.org/abs/2304.08291"
+  code: "https://github.com/Algolzw/image-restoration-sde"
+  summary: "Refusion restores large images in latent space. It ranked first on perceptual scores in the 2023 NTIRE Shadow Removal Challenge."
+
+- title: "BSRT: Improving Burst Super-Resolution with Swin Transformer and Flow-Guided Deformable Alignment"
+  authors: "Ziwei Luo, Youwei Li, Shen Cheng, Lei Yu, Qi Wu, Zhihong Wen, Haoqiang Fan, Jian Sun, Shuaicheng Liu"
+  venue: "CVPRW 2022"
+  topics: ["vision"]
+  image: "BSRT.png"
+  paper: "https://arxiv.org/abs/2204.08332"
+  code: "https://github.com/Algolzw/BSRT"
+  summary: "BSRT won the real-world track of the 2022 NTIRE Burst Super-Resolution Challenge."
+
+- title: "Deep Constrained Least Squares for Blind Image Super-Resolution"
+  authors: "Ziwei Luo, Haibin Huang, Lei Yu, Youwei Li, Haoqiang Fan, Shuaicheng Liu"
+  venue: "CVPR 2022"
+  topics: ["vision"]
+  image: "DCLS.png"
+  paper: "https://arxiv.org/pdf/2202.07508"
+  code: "https://github.com/megvii-research/DCLS-SR"
+  summary: "We separate deblurring from upsampling and use an estimated blur kernel to recover sharp features."
+
+- title: "Stochastic Planner-Actor-Critic for Unsupervised Deformable Image Registration"
+  authors: "Ziwei Luo*, Jing Hu*, Xin Wang, Shu Hu, Bin Kong, Youbing Yin, Qi Song, Xi Wu, Siwei Lyu"
+  venue: "AAAI 2022"
+  topics: ["vision", "rl"]
+  image: "SPAC.png"
+  paper: "https://arxiv.org/pdf/2112.07415"
+  code: "https://github.com/Algolzw/SPAC-Deformable-Registration"
+  summary: "We use a planner and an actor to handle high-dimensional actions in deformable image registration."
+
+- title: "EBSR: Feature enhanced burst super-resolution with deformable alignment"
+  authors: "Ziwei Luo, Lei Yu, Xuan Mo, Youwei Li, Lanpeng Jia, Haoqiang Fan, Jian Sun, Shuaicheng Liu"
+  venue: "CVPRW 2021"
+  topics: ["vision"]
+  image: "EBSR.png"
+  paper: "https://openaccess.thecvf.com/content/CVPR2021W/NTIRE/papers/Luo_EBSR_Feature_Enhanced_Burst_Super-Resolution_With_Deformable_Alignment_CVPRW_2021_paper.pdf"
+  code: "https://github.com/Algolzw/EBSR"
+  summary: "EBSR won the real-world track of the 2021 NTIRE Burst Super-Resolution Challenge."
+
+- title: "Stochastic Actor-Executor-Critic for Image-to-Image Translation"
+  authors: "Ziwei Luo*, Jing Hu*, Xin Wang, Siwei Lyu, Bin Kong, Youbing Yin, Qi Song, Xi Wu"
+  venue: "IJCAI 2021"
+  topics: ["vision", "rl"]
+  paper: "https://arxiv.org/pdf/2112.07403"
+
+- title: "End-to-end multimodal image registration via reinforcement learning"
+  authors: "Jing Hu, Ziwei Luo, Xin Wang, Shanhui Sun, Youbing Yin, Kunlin Cao, Qi Song, Siwei Lyu, Xi Wu"
+  venue: "Medical Image Analysis 2021"
+  topics: ["vision", "rl"]
+  paper: "https://www.sciencedirect.com/science/article/pii/S1361841520302425"
+
+- title: "A Spatiotemporal Agent for Robust Multimodal Registration"
+  authors: "Ziwei Luo, Xin Wang, Xi Wu, Youbing Yin, Kunlin Cao, Qi Song, Jing Hu"
+  venue: "IEEE ACCESS 2020"
+  topics: ["vision", "rl"]
+  paper: "https://ieeexplore.ieee.org/iel7/6287639/8948470/09075173.pdf"
