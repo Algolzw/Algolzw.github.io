@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 282" role="img" aria-labelledby="title">
+  <title id="title">Schematic of DA-CLIP guiding diffusion restoration for mixed image degradations</title>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#53708e"/></marker>
+    <filter id="blur"><feGaussianBlur stdDeviation="4"/></filter>
+    <pattern id="block" width="14" height="14" patternUnits="userSpaceOnUse">
+      <rect width="14" height="14" fill="#97c7da"/><rect width="7" height="7" fill="#37789c"/>
+      <rect x="7" y="7" width="7" height="7" fill="#264466"/>
+    </pattern>
+  </defs>
+  <rect width="480" height="282" rx="14" fill="#f4f8fd"/>
+  <g fill="#1c5484">
+    <circle cx="65" cy="52" r="23" filter="url(#blur)"/>
+    <path d="M44 142l12-12 9 9 17-21m-38 0 10 10 17-15m-19 40 12-9 16 12m-34-21 3-8m26 6 10 8" stroke="#1c5484" fill="none" stroke-width="6" stroke-linecap="round" stroke-dasharray="0.1 10"/>
+    <rect x="44" y="199" width="42" height="42" rx="4" fill="url(#block)"/>
+  </g>
+  <g stroke="#53708e" fill="none" stroke-width="3">
+    <path d="M106 52H148V220H106M106 136H148"/>
+    <g marker-end="url(#arrow)">
+      <path d="M148 78H207"/><path d="M148 199H207"/><path d="M293 111V158"/><path d="M372 199H453"/>
+    </g>
+  </g>
+  <rect x="212" y="44" width="160" height="66" rx="12" fill="#d5edea" stroke="#5da99f" stroke-width="2"/>
+  <rect x="212" y="164" width="160" height="70" rx="12" fill="#dbe8ff" stroke="#789bd6" stroke-width="2"/>
+  <g fill="#193756" font-family="Arial,sans-serif" font-size="19" text-anchor="middle">
+    <text x="65" y="98">Blur</text><text x="65" y="179">Noise</text><text x="65" y="267">JPEG</text>
+    <text x="292" y="85" font-size="24" font-weight="bold">DA-CLIP</text>
+    <text x="351" y="143">Guidance</text>
+    <text x="292" y="207" font-weight="bold" font-size="24">Diffusion</text>
+    <text x="419" y="181">Output</text>
+  </g>
+</svg>

@@ -8,7 +8,7 @@
 # Site Settings
 url                      : "https://algolzw.github.io"
 title                    : "Ziwei Luo"
-description              : "Ziwei Luo, PhD student in Machine Learning at Uppsala University. Research on probabilistic deep learning and diffusion models for images and language."
+description              : "Ziwei Luo, PhD student in Machine Learning at Uppsala University. Research on probabilistic machine learning, diffusion models for vision and language, and offline reinforcement learning."
 repository               : "Algolzw/Algolzw.github.io"
 google_scholar_stats_use_cdn : true
 

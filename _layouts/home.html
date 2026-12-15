@@ -96,7 +96,7 @@
           {% endif %}
           <div>
             <h3><a href="{{ pub.paper }}">{{ pub.title }}</a> <span class="venue">{{ pub.venue }}</span></h3>
-            <p class="authors">{{ pub.authors | xml_escape | replace: site.title, highlighted_author | replace: '†', '<sup>†</sup>' }}</p>
+            <p class="authors">{{ pub.authors | xml_escape | replace: site.title, highlighted_author | replace: '†', '<sup title="Corresponding author">†</sup>' }}</p>
             <div class="resources">
               <a href="{{ pub.paper }}">Paper</a>
               {% if pub.code %}
