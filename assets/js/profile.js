@@ -53,11 +53,12 @@
   const matches = key => papers.filter(p => key === 'all' || p.dataset.topics.split(' ').includes(key));
   function showPapers(expanded) {
     const selection = matches(topic);
+    const showAll = topic === 'all' || expanded;
     papers.forEach(p => p.hidden = true);
-    selection.slice(0, expanded ? selection.length : limit).forEach(p => p.hidden = false);
-    more.hidden = selection.length <= limit;
-    more.setAttribute('aria-expanded', expanded);
-    more.textContent = expanded ? more.dataset.less : more.dataset.more.replace('{count}', selection.length - limit);
+    selection.slice(0, showAll ? selection.length : limit).forEach(p => p.hidden = false);
+    more.hidden = topic === 'all' || selection.length <= limit;
+    more.setAttribute('aria-expanded', showAll);
+    more.textContent = showAll ? more.dataset.less : more.dataset.more.replace('{count}', selection.length - limit);
     filters.forEach(button => button.setAttribute('aria-pressed', button.dataset.topic === topic));
     highlight();
   }
