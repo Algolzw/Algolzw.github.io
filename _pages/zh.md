@@ -9,7 +9,7 @@ research_interests: ["机器学习", "扩散模型"]
 location: 瑞典，乌普萨拉
 
 news:
-  - ["2026 年 10 月", "完成了在阿姆斯特丹大学 **[AMLAB](https://amlab.science.uva.nl/)** 的访学。"]
+  - ["2026 年 10 月", "完成了在阿姆斯特丹大学 **[AMLab](https://amlab.science.uva.nl/)** 的访学。"]
   - ["2026 年 9 月", "两篇论文被 **NeurIPS 2026** 接收。"]
   - ["2026 年 8 月", "一篇论文被 **Transactions on Machine Learning Research** 接收。"]
   - ["2025 年 6 月", "两篇论文发表于 **Philosophical Transactions of the Royal Society A**。"]
@@ -28,7 +28,7 @@ topics:
   rl: 强化学习
 experience:
   - ["2022 年 9 月至今", "乌普萨拉大学", "机器学习博士生，导师为 Thomas B. Schön。", "https://www.uu.se/en"]
-  - ["2026 年 8 月至 10 月", "阿姆斯特丹大学", "[AMLAB](https://amlab.science.uva.nl/) 访问博士生，导师为 Christian A. Naesseth。"]
+  - ["2026 年 8 月至 10 月", "阿姆斯特丹大学", "[AMLab](https://amlab.science.uva.nl/) 访问博士生，导师为 Christian A. Naesseth。"]
   - ["2021 年 7 月至 2022 年 7 月", "旷视研究院", "研究助理，导师为刘帅成。"]
   - ["2018 年 9 月至 2021 年 6 月", "成都信息工程大学", "计算机技术专业，工程硕士，导师为 Jing Hu。"]
   - ["2011 年 9 月至 2015 年 6 月", "河北工业大学", "交通运输专业，工学学士。"]
