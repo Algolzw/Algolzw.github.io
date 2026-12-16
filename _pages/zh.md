@@ -57,4 +57,4 @@ awards:
 
 我研究**概率机器学习**在视觉和语言中的应用。最近，我主要研究如何用扩散模型高效、可控地生成和复原图像，以及如何用掩码扩散模型进行语言建模。
 
-我曾在阿姆斯特丹大学访问，在 [Christian A. Naesseth](https://naesseth.github.io/) 指导下研究少步图像生成。此前，我在旷视研究院在[刘帅成](http://www.liushuaicheng.org/)老师指导下研究图像超分辨率，在成都信息工程大学[胡靖](https://jsjxy.cuit.edu.cn/info/1063/1806.htm)导师以及纽约州立大学[王昕](https://scholar.google.com/citations?user=jUWx8fcAAAAJ)和[呂思偉](https://cse.buffalo.edu/~siweilyu/)老师合作指导下研究医学图像配准。
+我曾在阿姆斯特丹大学[AMLAB](https://amlab.science.uva.nl/)访问，在 [Christian A. Naesseth](https://naesseth.github.io/) 指导下研究少步图像生成。此前，我在旷视研究院[刘帅成](http://www.liushuaicheng.org/)老师指导下研究图像超分辨率，在成都信息工程大学[胡靖](https://jsjxy.cuit.edu.cn/info/1063/1806.htm)导师以及纽约州立大学[王昕](https://scholar.google.com/citations?user=jUWx8fcAAAAJ)和[呂思偉](https://cse.buffalo.edu/~siweilyu/)老师联合指导下研究基于强化学习的医学图像配准。
