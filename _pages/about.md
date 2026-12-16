@@ -1,5 +1,6 @@
 ---
 layout: home
+cv: /files/ziwei-luo-cv-en.pdf
 tagline: "Intelligence emerges from noise."
 research_interests: ["Machine Learning", "Diffusion"]
 permalink: /
@@ -40,7 +41,7 @@ projects:
 service:
   - ["Journal reviewer", "TPAMI, IJCV, TIP, TCSVT and TMLR"]
   - ["Conference reviewer", "NeurIPS (2024–2026), ICML and ICLR (2025–2026), CVPR (2024, 2026), ICCV (2025), ACM SIGGRAPH (2026)"]
-  - ["Teaching assistant", "At Uppsala University, I helped students with exercises and course projects in Statistical Machine Learning and Advanced Probabilistic Machine Learning. I also helped design exams. For Deep Learning, I developed PyTorch tutorials and helped design the syllabus and labs."]
+  - ["Teaching assistant", "At Uppsala University, I helped students with exercises and course projects in Statistical Machine Learning and Advanced Probabilistic Machine Learning. I also helped design exams. For Deep Learning, I developed PyTorch tutorials and helped design the assignments."]
   - ["Earlier teaching", "Foundations of Computer Science at Chengdu University of Information Technology"]
 
 awards:

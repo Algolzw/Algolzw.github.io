@@ -7,6 +7,7 @@
   project: "/sr-smc/"
   code: "https://github.com/Algolzw/self-rewarding-smc"
   summary: "We use sequential Monte Carlo to generate several candidate texts in parallel and resample them using the model’s own confidence, without extra training or a separate reward model."
+  summary_zh: "我们用序贯蒙特卡洛方法并行生成多个候选文本，根据模型自身的置信度进行重采样，无需额外训练或单独的奖励模型。"
 
 - title: "Efficient Image Restoration with State-Dependent Forward Diffusion"
   authors: "Ziwei Luo, Fredrik K. Gustafsson, Jens Sjölund, Thomas B. Schön"
@@ -17,6 +18,7 @@
   project: "/fod/"
   code: "https://github.com/Algolzw/FoD"
   summary: "Adding mean reversion to both drift and diffusion lets a single process restore images across different degradation levels."
+  summary_zh: "在漂移项和扩散项中同时引入均值回归机制，使同一个扩散过程能够复原不同退化程度的图像。"
 
 - title: "Taming diffusion models for image restoration: a review"
   authors: "Ziwei Luo, Fredrik K. Gustafsson, Zheng Zhao, Jens Sjölund, Thomas B. Schön"
@@ -25,6 +27,7 @@
   image: "diffusion-review.jpg"
   paper: "https://royalsocietypublishing.org/rsta/article/383/2299/20240358/234771/Taming-diffusion-models-for-image-restoration-a"
   summary: "We review how diffusion models are built and how they solve image restoration problems."
+  summary_zh: "我们梳理了扩散模型的构建方法，以及如何用它们解决各类图像复原问题。"
 
 - title: "Entropy-regularized Diffusion Policy with Q-Ensembles for Offline Reinforcement Learning"
   authors: "Ruoqi Zhang†, Ziwei Luo†, Jens Sjölund, Thomas B. Schön, Per Mattsson"
@@ -34,6 +37,7 @@
   paper: "https://arxiv.org/abs/2402.04080"
   code: "https://github.com/ruoqizzz/entropy-offlineRL"
   summary: "We use entropy regularization to encourage exploration and an ensemble of Q-functions to avoid overestimating the value of unfamiliar actions."
+  summary_zh: "我们用熵正则化鼓励探索，并结合多个 Q 函数，避免高估不熟悉的动作的价值。"
 
 - title: "Controlling Vision-Language Models for Multi-Task Image Restoration"
   authors: "Ziwei Luo, Fredrik K. Gustafsson, Zheng Zhao, Jens Sjölund, Thomas B. Schön"
@@ -45,6 +49,7 @@
   tweet: "https://x.com/dreamingtulpa/status/1711711279130231173?a=xcM1qAnNvKOkD2CQc7A&s=20"
   code: "https://github.com/Algolzw/daclip-uir"
   summary: "DA-CLIP identifies image degradations and adapts a frozen CLIP encoder to guide restoration across multiple tasks."
+  summary_zh: "DA-CLIP 先识别图像的退化类型，再通过适配器利用参数冻结的 CLIP 编码器，引导多种图像复原任务。"
 
 - title: "Image Restoration with Mean-Reverting Stochastic Differential Equations"
   authors: "Ziwei Luo, Fredrik K. Gustafsson, Zheng Zhao, Jens Sjölund, Thomas B. Schön"
@@ -55,6 +60,7 @@
   project: "/ir-sde/"
   code: "https://github.com/Algolzw/image-restoration-sde"
   summary: "We train a mean-reverting stochastic process to reverse image degradation using a maximum likelihood objective."
+  summary_zh: "我们用最大似然目标训练均值回归随机过程，逆转图像退化过程。"
 
 - title: "Refusion: Enabling Large-Size Realistic Image Restoration with Latent-Space Diffusion Models"
   authors: "Ziwei Luo, Fredrik K. Gustafsson, Zheng Zhao, Jens Sjölund, Thomas B. Schön"
@@ -65,6 +71,7 @@
   tweet: "https://x.com/_akhaliq/status/1648138924374589440?a=pnFXxNCZXVOcb7FUug4&s=20"
   code: "https://github.com/Algolzw/image-restoration-sde"
   summary: "Refusion restores large images in latent space. It ranked first on perceptual scores in the 2023 NTIRE Shadow Removal Challenge."
+  summary_zh: "Refusion 在潜空间中复原大尺寸图像，在 2023 年 NTIRE 阴影去除挑战赛中获得感知质量评分第一名。"
 
 - title: "BSRT: Improving Burst Super-Resolution with Swin Transformer and Flow-Guided Deformable Alignment"
   authors: "Ziwei Luo, Youwei Li, Shen Cheng, Lei Yu, Qi Wu, Zhihong Wen, Haoqiang Fan, Jian Sun, Shuaicheng Liu"
@@ -74,6 +81,7 @@
   paper: "https://arxiv.org/abs/2204.08332"
   code: "https://github.com/Algolzw/BSRT"
   summary: "BSRT won the real-world track of the 2022 NTIRE Burst Super-Resolution Challenge."
+  summary_zh: "BSRT 获得 2022 年 NTIRE 连拍图像超分辨率挑战赛真实场景赛道冠军。"
 
 - title: "Deep Constrained Least Squares for Blind Image Super-Resolution"
   authors: "Ziwei Luo, Haibin Huang, Lei Yu, Youwei Li, Haoqiang Fan, Shuaicheng Liu"
@@ -83,6 +91,7 @@
   paper: "https://arxiv.org/pdf/2202.07508"
   code: "https://github.com/megvii-research/DCLS-SR"
   summary: "We separate deblurring from upsampling and use an estimated blur kernel to recover sharp features."
+  summary_zh: "我们将去模糊和上采样分开处理，利用估计出的模糊核恢复清晰的图像特征。"
 
 - title: "Stochastic Planner-Actor-Critic for Unsupervised Deformable Image Registration"
   authors: "Ziwei Luo*, Jing Hu*, Xin Wang, Shu Hu, Bin Kong, Youbing Yin, Qi Song, Xi Wu, Siwei Lyu"
@@ -92,6 +101,7 @@
   paper: "https://arxiv.org/pdf/2112.07415"
   code: "https://github.com/Algolzw/SPAC-Deformable-Registration"
   summary: "A planner selects actions in a low-dimensional latent space, and an actor converts them into a dense deformation field to align medical images."
+  summary_zh: "规划器在低维潜空间中选择动作，执行器将动作转换为稠密形变场，实现医学图像配准。"
 
 - title: "EBSR: Feature enhanced burst super-resolution with deformable alignment"
   authors: "Ziwei Luo, Lei Yu, Xuan Mo, Youwei Li, Lanpeng Jia, Haoqiang Fan, Jian Sun, Shuaicheng Liu"
@@ -101,6 +111,7 @@
   paper: "https://openaccess.thecvf.com/content/CVPR2021W/NTIRE/papers/Luo_EBSR_Feature_Enhanced_Burst_Super-Resolution_With_Deformable_Alignment_CVPRW_2021_paper.pdf"
   code: "https://github.com/Algolzw/EBSR"
   summary: "EBSR won the real-world track of the 2021 NTIRE Burst Super-Resolution Challenge."
+  summary_zh: "EBSR 获得 2021 年 NTIRE 连拍图像超分辨率挑战赛真实场景赛道冠军。"
 
 - title: "Stochastic Actor-Executor-Critic for Image-to-Image Translation"
   authors: "Ziwei Luo*, Jing Hu*, Xin Wang, Siwei Lyu, Bin Kong, Youbing Yin, Qi Song, Xi Wu"

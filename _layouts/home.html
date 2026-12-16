@@ -1,15 +1,20 @@
+{% assign lang = page.lang | default: "en" %}
+{% assign ui = site.data.home_labels[lang] %}
+{% assign description = page.description | default: site.description %}
 <!doctype html>
-<html lang="en">
+<html lang="{{ lang }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="{{ site.description | xml_escape }}">
-  <link rel="canonical" href="{{ '/' | absolute_url }}">
+  <meta name="description" content="{{ description | xml_escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
   <meta property="og:title" content="{{ site.author.name | xml_escape }}">
-  <meta property="og:description" content="{{ site.description | xml_escape }}">
+  <meta property="og:description" content="{{ description | xml_escape }}">
   <meta property="og:image" content="{{ site.author.avatar | absolute_url }}">
-  <meta property="og:url" content="{{ '/' | absolute_url }}">
-  <title>{{ site.title }} | {{ site.author.name_zh }}</title>
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <link rel="alternate" hreflang="en" href="{{ '/' | absolute_url }}">
+  <link rel="alternate" hreflang="zh" href="{{ '/zh/' | absolute_url }}">
+  <title>{% if lang == 'zh' %}{{ site.author.name_zh }} | {{ site.title }}{% else %}{{ site.title }} | {{ site.author.name_zh }}{% endif %}</title>
   {% include favicon.html %}
   <link rel="stylesheet" href="/assets/css/academicons.css">
   <link rel="stylesheet" href="/assets/css/profile.css?v={{ site.time | date: '%s' }}">
@@ -36,19 +41,26 @@
     </div>
   </div>
   <header>
-    <a class="logo" href="#about" aria-label="{{ site.title }} home">
+    <a class="logo" href="#about" aria-label="{{ ui.home }}">
       <img src="/images/trefoil-tab.svg?v=dots" alt="" width="29" height="29">
     </a>
-    <nav aria-label="Main">
-      <a href="#about" aria-current="location">About</a>
-      <a href="#research">Research</a>
-      <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
+    <nav aria-label="{{ ui.navigation }}">
+      <a href="#about" aria-current="location">{{ ui.about | xml_escape }}</a>
+      <a href="#research">{{ ui.research | xml_escape }}</a>
+      <a href="#experience">{{ ui.experience | xml_escape }}</a>
+      <a href="#projects">{{ ui.projects | xml_escape }}</a>
     </nav>
-    <button id="theme" aria-label="Dark mode" aria-pressed="false">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
-    </button>
+    <div class="preferences">
+      {% if lang == 'zh' %}
+      <a id="language" href="/" lang="en" hreflang="en" aria-label="Switch to English" title="English">EN</a>
+      {% else %}
+      <a id="language" href="/zh/" lang="zh" hreflang="zh" aria-label="切换到中文" title="中文">中</a>
+      {% endif %}
+      <button id="theme" aria-label="{{ ui.theme }}" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+      </button>
+    </div>
   </header>
   <main>
     <section id="about">
@@ -56,74 +68,75 @@
         <div class="portrait">
           <img src="/{{ site.author.avatar }}" alt="{{ site.title }}" width="218" height="218">
           <div class="contacts">
-            <a href="mailto:{{ site.author.email }}" aria-label="Email" title="Email"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg></a>
+            <a href="mailto:{{ site.author.email }}" aria-label="{{ ui.email }}" title="{{ ui.email }}"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg></a>
             <a href="{{ site.author.googlescholar }}" aria-label="Google Scholar" title="Google Scholar"><i class="ai ai-google-scholar"></i></a>
             <a href="https://github.com/{{ site.author.github }}" aria-label="GitHub" title="GitHub"><i class="github"></i></a>
             <a href="https://x.com/{{ site.author.twitter }}" aria-label="Twitter / X" title="Twitter / X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h5.5L21 21h-5.5ZM4 21l6.7-7.7M13.5 10 20 3"/></svg></a>
             <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}/" aria-label="LinkedIn" title="LinkedIn"><i class="linkedin" aria-hidden="true"></i></a>
-            <a href="{{ site.author.dblp }}" aria-label="DBLP" title="DBLP"><i class="ai ai-dblp"></i></a>
+            <a class="cv" href="{{ page.cv | relative_url }}" target="_blank" rel="noopener" aria-label="{{ ui.cv }}" title="{{ ui.cv }}">CV</a>
           </div>
         </div>
         <a class="email" href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
         <p class="interests">{{ page.research_interests | join: ' ⋅ ' | xml_escape }}</p>
-        <div class="location">{{ site.author.location }} <time id="clock"></time></div>
+        <div class="location">{{ page.location | default: site.author.location }} <time id="clock"></time></div>
       </div>
       <div class="bio">
-        <h1>{{ site.title }} <span lang="zh">{{ site.author.name_zh }}</span></h1>
+        <h1>{% if lang == 'zh' %}{{ site.author.name_zh }} <span lang="en">{{ site.title }}</span>{% else %}{{ site.title }} <span lang="zh">{{ site.author.name_zh }}</span>{% endif %}</h1>
         {% if page.tagline %}<p class="tagline"><span>{{ page.tagline | xml_escape }}</span></p>{% endif %}
         {{ content }}
       </div>
     </section>
     <section id="news">
-      <div class="heading"><h2>News</h2><button class="link" id="news-toggle" aria-controls="updates" aria-expanded="false" hidden>All news</button></div>
+      <div class="heading"><h2>{{ ui.news | xml_escape }}</h2><button class="link" id="news-toggle" data-less="{{ ui.less_news }}" aria-controls="updates" aria-expanded="false" hidden>{{ ui.all_news | xml_escape }}</button></div>
       <ul id="updates">
         {% for item in page.news %}<li><span>{{ item[0] }}</span>{{ item[1] | markdownify }}</li>{% endfor %}
       </ul>
     </section>
     <section id="research">
       <div class="heading">
-        <h2>Publications</h2>
+        <h2>{{ ui.publications | xml_escape }}</h2>
         <div class="publication-links">
           <a href="{{ site.author.googlescholar }}">Google Scholar ↗</a>
           <a href="https://github.com/{{ site.author.github }}">GitHub ↗</a>
         </div>
       </div>
-      <div id="topics" role="group" aria-label="Filter publications" hidden>
+      <div id="topics" role="group" aria-label="{{ ui.filters }}" hidden>
         {% for topic in page.topics %}<button data-topic="{{ topic[0] }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ topic[1] }} <small></small></button>{% endfor %}
       </div>
       <div id="papers">
         {% capture highlighted_author %}<strong>{{ site.title }}</strong>{% endcapture %}
+        {% capture dagger %}<sup title="{{ ui.corresponding }}">†</sup>{% endcapture %}
         {% for pub in site.data.publications %}
         <article data-topics="{{ pub.topics | join: ' ' }}">
           {% if pub.image %}
-          <a class="figure" href="/images/{{ pub.image }}" aria-label="Enlarge figure for {{ pub.title | xml_escape }}"><img src="/images/{{ pub.image }}" loading="lazy" alt="{{ pub.title | xml_escape }}"></a>
+          <a class="figure" href="/images/{{ pub.image }}" aria-label="{{ ui.enlarge }} {{ pub.title | xml_escape }}"><img src="/images/{{ pub.image }}" loading="lazy" alt="{{ pub.title | xml_escape }}"></a>
           {% endif %}
           <div>
-            <h3><a href="{{ pub.paper }}">{{ pub.title }}</a> <span class="venue">{{ pub.venue }}</span></h3>
-            <p class="authors">{{ pub.authors | xml_escape | replace: site.title, highlighted_author | replace: '†', '<sup title="Corresponding author">†</sup>' }}</p>
+            <h3 lang="en"><a href="{{ pub.paper }}">{{ pub.title }}</a> <span class="venue">{{ pub.venue }}</span></h3>
+            <p class="authors">{{ pub.authors | xml_escape | replace: site.title, highlighted_author | replace: '†', dagger }}</p>
             <div class="resources">
-              <a href="{{ pub.paper }}">Paper</a>
+              <a href="{{ pub.paper }}">{{ ui.paper | xml_escape }}</a>
               {% if pub.code %}
                 {% assign code_host = pub.code | slice: 0, 19 %}
-                <a class="code-link" href="{{ pub.code }}">Code
+                <a class="code-link" href="{{ pub.code }}">{{ ui.code }}
                   {% if code_host == 'https://github.com/' %}
                     {% assign repo = pub.code | remove_first: code_host | split: '/' %}
-                    <img src="https://img.shields.io/github/stars/{{ repo[0] }}/{{ repo[1] }}" height="17" loading="lazy" alt="GitHub stars for {{ repo[1] }}">
+                    <img src="https://img.shields.io/github/stars/{{ repo[0] }}/{{ repo[1] }}" height="17" loading="lazy" alt="{{ ui.stars }} {{ repo[1] }}">
                   {% endif %}
                 </a>
               {% endif %}
-              {% if pub.project %}<a href="{{ pub.project }}">Project</a>{% endif %}
+              {% if pub.project %}<a href="{{ pub.project }}">{{ ui.project | xml_escape }}</a>{% endif %}
               {% if pub.tweet %}<a href="{{ pub.tweet | xml_escape }}">Twitter / X</a>{% endif %}
             </div>
-            {% if pub.summary %}<p>{{ pub.summary }}</p>{% endif %}
+            {% if pub.summary %}<p>{% if lang == 'zh' %}{{ pub.summary_zh | default: pub.summary }}{% else %}{{ pub.summary }}{% endif %}</p>{% endif %}
           </div>
         </article>
         {% endfor %}
       </div>
-      <button id="more" aria-controls="papers" aria-expanded="false" hidden></button>
+      <button id="more" data-more="{{ ui.more }}" data-less="{{ ui.less }}" aria-controls="papers" aria-expanded="false" hidden></button>
     </section>
     <section id="experience">
-      <h2>Experience &amp; Education</h2>
+      <h2>{{ ui.education | xml_escape }}</h2>
       <ul class="timeline">
         {% for item in page.experience %}
         <li><span>{{ item[0] }}</span><div><h3>{% if item[3] %}<a href="{{ item[3] }}">{{ item[1] }}</a>{% else %}{{ item[1] }}{% endif %}</h3>{{ item[2] }}</div></li>
@@ -131,25 +144,25 @@
       </ul>
     </section>
     <section id="projects">
-      <h2>Projects</h2>
+      <h2>{{ ui.projects | xml_escape }}</h2>
       <div class="grid">
         {% for project in page.projects %}<a href="{{ project[0] }}"><strong>{{ project[1] }} ↗</strong>{{ project[2] }}</a>{% endfor %}
       </div>
     </section>
     <section id="service">
-      <h2>Service &amp; Teaching</h2>
+      <h2>{{ ui.service | xml_escape }}</h2>
       <dl>
         {% for item in page.service %}<dt>{{ item[0] }}</dt><dd>{{ item[1] }}</dd>{% endfor %}
       </dl>
     </section>
     <section id="awards">
-      <h2>Honors &amp; Awards</h2>
+      <h2>{{ ui.awards | xml_escape }}</h2>
       <ul>
         {% for item in page.awards %}<li><span>{{ item[0] }}</span><p>{{ item[1] }}</p></li>{% endfor %}
       </ul>
     </section>
   </main>
-  <footer><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a><a href="#about">Back to top ↑</a></footer>
-  <dialog aria-label="Publication figure"><form method="dialog"><button aria-label="Close">×</button></form><img alt=""></dialog>
+  <footer><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a><a href="#about">{{ ui.top | xml_escape }}</a></footer>
+  <dialog aria-label="{{ ui.figure }}"><form method="dialog"><button aria-label="{{ ui.close }}">×</button></form><img alt=""></dialog>
 </body>
 </html>

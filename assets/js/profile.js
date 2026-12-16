@@ -18,7 +18,12 @@
   setInterval(updateClock, 15000);
 
   const links = [...document.querySelectorAll('nav a')];
+  const language = $('#language');
+  const sections = [...document.querySelectorAll('main > section[id]')];
   function highlight() {
+    const section = sections.filter(el => el.getBoundingClientRect().top <= 120).pop();
+    const hash = section && section.id !== 'about' ? '#' + section.id : '';
+    if (language.hash !== hash) language.hash = hash;
     const active = links.filter(a => $(a.hash).getBoundingClientRect().top <= 120).pop() || links[0];
     for (const a of links) {
       if (a === active) a.setAttribute('aria-current', 'location');
@@ -29,10 +34,11 @@
   highlight();
 
   const news = $('#news-toggle');
+  const allNews = news.textContent;
   function showNews(expanded) {
     const updates = [...$('#updates').children];
     news.hidden = updates.length <= 5;
-    news.textContent = expanded ? 'Show less' : 'All news';
+    news.textContent = expanded ? news.dataset.less : allNews;
     news.setAttribute('aria-expanded', expanded);
     updates.slice(5).forEach(item => item.hidden = !expanded);
   }
@@ -51,7 +57,7 @@
     selection.slice(0, expanded ? selection.length : limit).forEach(p => p.hidden = false);
     more.hidden = selection.length <= limit;
     more.setAttribute('aria-expanded', expanded);
-    more.textContent = expanded ? 'Show fewer publications ↑' : 'Show ' + (selection.length - limit) + ' more publications ↓';
+    more.textContent = expanded ? more.dataset.less : more.dataset.more.replace('{count}', selection.length - limit);
     filters.forEach(button => button.setAttribute('aria-pressed', button.dataset.topic === topic));
     highlight();
   }

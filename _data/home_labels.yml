@@ -1,0 +1,58 @@
+en:
+  home: "Ziwei Luo home"
+  navigation: Main
+  about: About
+  research: Research
+  experience: Experience
+  projects: Projects
+  theme: Dark mode
+  email: Email
+  cv: "Curriculum vitae (PDF, opens in a new tab)"
+  news: News
+  all_news: All news
+  less_news: Show less
+  publications: Publications
+  filters: Filter publications
+  enlarge: Enlarge figure for
+  corresponding: Corresponding author
+  paper: Paper
+  code: Code
+  project: Project
+  stars: GitHub stars for
+  more: "Show {count} more publications ↓"
+  less: "Show fewer publications ↑"
+  education: "Experience & Education"
+  service: "Service & Teaching"
+  awards: "Honors & Awards"
+  top: "Back to top ↑"
+  figure: Publication figure
+  close: Close
+zh:
+  home: 罗梓巍的主页
+  navigation: 主导航
+  about: 简介
+  research: 研究
+  experience: 经历
+  projects: 项目
+  theme: 深色模式
+  email: 邮箱
+  cv: 简历（PDF，在新标签页打开）
+  news: 近况
+  all_news: 全部动态
+  less_news: 收起动态
+  publications: 研究论文
+  filters: 按研究方向筛选论文
+  enlarge: 查看大图
+  corresponding: 通讯作者
+  paper: 论文
+  code: 代码
+  project: 项目主页
+  stars: GitHub 星标数
+  more: "再显示 {count} 篇论文 ↓"
+  less: "收起论文 ↑"
+  education: 教育与研究经历
+  service: 学术服务与教学
+  awards: 荣誉与奖项
+  top: "回到顶部 ↑"
+  figure: 论文配图
+  close: 关闭

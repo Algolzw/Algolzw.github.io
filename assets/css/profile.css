@@ -69,6 +69,10 @@ h1, h2 {
 }
 h1 { font-size: 32px; }
 h1 span { font-family: "Songti SC", serif; font-size: .51em; vertical-align: .12em; font-weight: 500; letter-spacing: .08em; margin-left: 8px; color: var(--muted); white-space: nowrap; }
+html:lang(zh) h1, html:lang(zh) h2 { font-family: "Songti SC", "Noto Serif CJK SC", serif; letter-spacing: .035em; }
+html:lang(zh) h1 span { font-family: "Iowan Old Style", Georgia, serif; letter-spacing: 0; }
+html:lang(zh) .bio { line-height: 1.9; }
+html:lang(zh) .bio .tagline { font-family: "Kaiti SC", KaiTi, "Songti SC", serif; font-style: normal; }
 h2 { font-size: 23px; margin-bottom: 14px; }
 h3 { font-size: 14.5px; line-height: 1.45; letter-spacing: -.02em; }
 svg { display: block; width: 20px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linejoin: round; stroke-linecap: round; }
@@ -89,14 +93,19 @@ header > * { pointer-events: auto; }
 }
 .logo :is(img, canvas) { width: 29px; height: 29px; transform: translateY(-1px); filter: brightness(0); }
 [data-theme="dark"] .logo :is(img, canvas) { filter: brightness(0) invert(1); }
-nav, #theme, #topics, #more {
+nav, .preferences, #topics, #more {
   border: 1px solid var(--line); border-radius: 30px; box-shadow: var(--shadow);
   background: var(--glass); -webkit-backdrop-filter: blur(15px); backdrop-filter: blur(15px);
 }
 nav, #topics { display: flex; padding: 5px; font-size: 12px; font-weight: 600; align-items: center; }
 nav a, #topics button { color: var(--ink); border-radius: 23px; text-decoration: none; padding: 7px 16px; }
-nav a:hover, nav a[aria-current], #topics button:hover, #topics [aria-pressed=true], #theme:hover, #more:hover, .grid a:hover { background: var(--tint); }
-#theme { justify-self: end; width: 41px; height: 41px; display: grid; place-items: center; color: var(--ink); }
+nav a:hover, nav a[aria-current], #topics button:hover, #topics [aria-pressed=true], .preferences > :hover, #more:hover, .grid a:hover { background: var(--tint); }
+.preferences { display: flex; justify-self: end; align-items: center; padding: 2px; }
+.preferences > * { width: 36px; height: 36px; display: grid; place-items: center; color: var(--ink); border-radius: 50%; }
+.preferences::before { content: ""; width: 1px; height: 15px; background: var(--line); order: 1; }
+#language { font-size: 14px; font-weight: 600; text-decoration: none; }
+#language:lang(en) { font-size: 12px; }
+#theme { order: 2; }
 #theme[aria-pressed=false] svg:last-child, #theme[aria-pressed=true] svg:first-child { display: none; }
 section + section { margin-top: 35px; }
 #about { display: grid; grid-template-columns: 218px 1fr; gap: 42px; align-items: center; }
@@ -124,6 +133,7 @@ section + section { margin-top: 35px; }
 }
 .contacts a { color: white; display: grid; place-items: center; text-decoration: none; width: 30px; height: 32px; border-radius: 20px; font-size: 18px; }
 .contacts a:hover { background: #ffffff30; }
+.contacts .cv { font: 700 15px/1 "Avenir Next", sans-serif; letter-spacing: -.04em; text-decoration: none; }
 .contacts svg { width: 18px; }
 .linkedin::before { font: 17px Brands; content: "\f08c"; }
 .github::before { font: 17px Brands; content: "\f09b"; }
@@ -181,7 +191,9 @@ dialog button { position: absolute; top: 6px; right: 6px; color: white; backgrou
 }
 @media (max-width: 700px) {
   header { height: 65px; grid-template-columns: auto 1fr auto; gap: clamp(4px, 1.5vw, 8px); width: min(96%, 425px); }
-  .logo, #theme { width: 39px; height: 39px; }
+  .logo { width: 36px; height: 39px; }
+  .preferences > * { width: 32px; height: 34px; }
+  #theme svg { width: 18px; }
   nav { padding: 3px; }
   nav a { flex: 1 0 auto; text-align: center; padding: 8px 0; font-size: clamp(11px, 3.1vw, 13px); }
   #about { display: block; }
@@ -205,5 +217,9 @@ dialog button { position: absolute; top: 6px; right: 6px; color: white; backgrou
   .heading, footer { font-size: 12px; }
 }
 @media (max-width: 350px) {
+  header { gap: 3px; }
+  .logo { width: 30px; }
+  .preferences > * { width: 29px; }
+  nav a { font-size: 10.5px; }
   .publication-links { font-size: 11px; gap: .75em; }
 }
