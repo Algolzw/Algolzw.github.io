@@ -49,7 +49,7 @@
   const filters = [...$('#topics').children];
   const more = $('#more');
   const limit = 5;
-  let topic = 'all';
+  let topic = filters[0].dataset.topic;
   const matches = key => papers.filter(p => key === 'all' || p.dataset.topics.split(' ').includes(key));
   function showPapers(expanded) {
     const selection = matches(topic);

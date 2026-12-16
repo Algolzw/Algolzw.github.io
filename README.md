@@ -32,7 +32,7 @@
 
 ## 添加论文
 
-将配图放进 `images/`，再把下列示例复制到 `_data/publications.yml` 顶部，替换示例内容。首页默认显示前五篇。
+将配图放进 `images/`，再把下列示例复制到 `_data/publications.yml` 顶部，替换示例内容。中英文主页默认显示第一个分类「精选」。切换到「全部」后先显示前五篇，可继续展开。
 
 ```yaml
 - title: "Paper title"

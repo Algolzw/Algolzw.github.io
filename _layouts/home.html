@@ -145,7 +145,7 @@
       <h2>{{ ui.education | xml_escape }}</h2>
       <ul class="timeline">
         {% for item in page.experience %}
-        <li><span>{{ item[0] }}</span><div><h3>{% if item[3] %}<a href="{{ item[3] }}">{{ item[1] }}</a>{% else %}{{ item[1] }}{% endif %}</h3>{{ item[2] }}</div></li>
+        <li><span>{{ item[0] }}</span><div><h3>{% if item[3] %}<a href="{{ item[3] }}">{{ item[1] }}</a>{% else %}{{ item[1] }}{% endif %}</h3>{{ item[2] | markdownify }}</div></li>
         {% endfor %}
       </ul>
     </section>

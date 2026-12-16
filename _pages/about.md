@@ -10,7 +10,7 @@ redirect_from:
   - /preview/
 
 news:
-  - ["Oct 2026", "I completed a research visit to **AMLAB** at the University of Amsterdam."]
+  - ["Oct 2026", "I completed a research visit to the **[Amsterdam Machine Learning Lab (AMLab)](https://amlab.science.uva.nl/)** at the University of Amsterdam."]
   - ["Sep 2026", "Two papers accepted at **NeurIPS 2026**."]
   - ["Aug 2026", "One paper accepted by **Transactions on Machine Learning Research**."]
   - ["Jun 2025", "Two papers published in **Philosophical Transactions of the Royal Society A**."]
@@ -21,15 +21,15 @@ news:
   - ["Apr 2022", "We won the real-world track of the **NTIRE Burst Super-Resolution Challenge**."]
   - ["Mar 2022", "One paper accepted at **CVPR 2022**."]
 topics:
-  all: All
   selected: Selected
+  all: All
   diffusion: Diffusion
   vision: Computer Vision
   language: Language
   rl: Reinforcement Learning
 experience:
   - ["Sep 2022 – Present", "Uppsala University", "PhD student in Machine Learning, mainly advised by Thomas B. Schön.", "https://www.uu.se/en"]
-  - ["Aug 2026 – Oct 2026", "University of Amsterdam", "Visiting PhD student at AMLAB, advised by Christian A. Naesseth."]
+  - ["Aug 2026 – Oct 2026", "University of Amsterdam", "Visiting PhD student at the [Amsterdam Machine Learning Lab (AMLab)](https://amlab.science.uva.nl/), advised by Christian A. Naesseth."]
   - ["Jul 2021 – Jul 2022", "Megvii Research", "Research assistant, advised by Shuaicheng Liu."]
   - ["Sep 2018 – Jun 2021", "Chengdu University of Information Technology", "Master of Engineering in Computer Technology, advised by Jing Hu"]
   - ["Sep 2011 – Jun 2015", "Hebei University of Technology", "Bachelor’s degree in Transportation"]

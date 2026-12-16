@@ -76,7 +76,7 @@
 - title: "BSRT: Improving Burst Super-Resolution with Swin Transformer and Flow-Guided Deformable Alignment"
   authors: "Ziwei Luo, Youwei Li, Shen Cheng, Lei Yu, Qi Wu, Zhihong Wen, Haoqiang Fan, Jian Sun, Shuaicheng Liu"
   venue: "CVPRW 2022"
-  topics: ["vision"]
+  topics: ["selected", "vision"]
   image: "BSRT.png"
   paper: "https://arxiv.org/abs/2204.08332"
   code: "https://github.com/Algolzw/BSRT"
