@@ -50,9 +50,9 @@ awards:
   - ["2024", "Fifth place in the NTIRE Restore Any Image Model in the Wild Challenge"]
   - ["2023", "Second place in the NTIRE Shadow Removal Challenge, first on perceptual scores"]
   - ["2021, 2022", "Winner of the NTIRE Burst Super-Resolution Challenge, real-world track"]
-  - ["2021", "Outstanding Graduate and Award of Scientific Thesis Excellence, Chengdu University of Information Technology"]
-  - ["2020", "First Prize Scholarship, Chengdu University of Information Technology"]
-  - ["2020", "National Scholarship, China"]
+  - ["2021", "Outstanding Graduate, Outstanding Master’s Thesis Award"]
+  - ["2020", "First Prize Scholarship"]
+  - ["2020", "National Scholarship"]
 ---
 
 I’m a PhD student in Machine Learning at [Uppsala University](https://www.uu.se/en), supervised by [Thomas B. Schön](https://user.it.uu.se/~thosc112/) and co-supervised by [Jens Sjölund](https://jsjol.github.io/) and [Fredrik K. Gustafsson](https://www.fregu856.com/).
