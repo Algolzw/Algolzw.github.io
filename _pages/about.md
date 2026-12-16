@@ -22,6 +22,7 @@ news:
   - ["Mar 2022", "One paper accepted at **CVPR 2022**."]
 topics:
   all: All
+  selected: Selected
   diffusion: Diffusion
   vision: Computer Vision
   language: Language

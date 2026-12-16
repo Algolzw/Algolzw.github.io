@@ -22,6 +22,7 @@
     try { document.documentElement.dataset.theme = localStorage.getItem('profile-theme') || 'light' } catch {}
   </script>
   <script defer src="/assets/js/profile.js?v={{ site.time | date: '%s' }}"></script>
+  <script defer src="/assets/js/cv-preview.js?v={{ site.time | date: '%s' }}"></script>
   <script defer src="/assets/js/tagline.js?v={{ site.time | date: '%s' }}"></script>
   <script defer src="/assets/js/diffusion.js?v={{ site.time | date: '%s' }}"></script>
   <script defer src="/assets/js/trefoil.js?v={{ site.time | date: '%s' }}"></script>
@@ -68,12 +69,17 @@
         <div class="portrait">
           <img src="/{{ site.author.avatar }}" alt="{{ site.title }}" width="218" height="218">
           <div class="contacts">
-            <a href="mailto:{{ site.author.email }}" aria-label="{{ ui.email }}" title="{{ ui.email }}"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg></a>
-            <a href="{{ site.author.googlescholar }}" aria-label="Google Scholar" title="Google Scholar"><i class="ai ai-google-scholar"></i></a>
-            <a href="https://github.com/{{ site.author.github }}" aria-label="GitHub" title="GitHub"><i class="github"></i></a>
-            <a href="https://x.com/{{ site.author.twitter }}" aria-label="Twitter / X" title="Twitter / X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h5.5L21 21h-5.5ZM4 21l6.7-7.7M13.5 10 20 3"/></svg></a>
-            <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}/" aria-label="LinkedIn" title="LinkedIn"><i class="linkedin" aria-hidden="true"></i></a>
-            <a class="cv" href="{{ page.cv | relative_url }}" target="_blank" rel="noopener" aria-label="{{ ui.cv }}" title="{{ ui.cv }}">CV</a>
+            <a href="mailto:{{ site.author.email }}" aria-label="{{ ui.email }}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg></a>
+            <a href="{{ site.author.googlescholar }}" aria-label="Google Scholar"><i class="ai ai-google-scholar" aria-hidden="true"></i></a>
+            <a href="https://github.com/{{ site.author.github }}" aria-label="GitHub"><i class="github" aria-hidden="true"></i></a>
+            <a href="https://x.com/{{ site.author.twitter }}" aria-label="Twitter / X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h5.5L21 21h-5.5ZM4 21l6.7-7.7M13.5 10 20 3"/></svg></a>
+            <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}/" aria-label="LinkedIn"><i class="linkedin" aria-hidden="true"></i></a>
+            <a class="cv" href="{{ page.cv | relative_url }}" aria-label="{{ ui.cv }}" data-caption="{{ ui.cv_short }}" aria-haspopup="dialog" aria-controls="cv-preview">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <path d="M14 2v6h6M8 13h8m-8 4h5"/>
+              </svg>
+            </a>
           </div>
         </div>
         <a class="email" href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
@@ -163,6 +169,20 @@
     </section>
   </main>
   <footer><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a><a href="#about">{{ ui.top | xml_escape }}</a></footer>
-  <dialog aria-label="{{ ui.figure }}"><form method="dialog"><button aria-label="{{ ui.close }}">×</button></form><img alt=""></dialog>
+  <dialog id="figure-preview" aria-label="{{ ui.figure }}"><form method="dialog"><button aria-label="{{ ui.close }}">×</button></form><img alt=""></dialog>
+  <dialog id="cv-preview" aria-labelledby="cv-title">
+    <form method="dialog" class="cv-toolbar">
+      <span id="cv-title">{% if lang == 'zh' %}{{ site.author.name_zh }}{% else %}{{ site.title }}{% endif %} · {{ ui.cv_short }}</span>
+      <button type="button" id="cv-zoom" aria-label="{{ ui.cv_zoom }}" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/><path d="M10 7v6"/></svg>
+      </button>
+      <a href="{{ page.cv | relative_url }}" download>{{ ui.cv_download }}</a>
+      <button aria-label="{{ ui.close }}" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </form>
+    <div id="cv-reader" tabindex="0" role="region" aria-label="{{ ui.cv }}">
+      <p role="status" data-loading="{{ ui.cv_loading }}" data-error="{{ ui.cv_error }}"></p>
+      <div id="cv-pages"></div>
+    </div>
+  </dialog>
 </body>
 </html>

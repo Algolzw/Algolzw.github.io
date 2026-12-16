@@ -76,14 +76,15 @@
   $('#topics').hidden = false;
   showPapers(false);
 
-  const dialog = $('dialog');
+  const dialog = $('#figure-preview');
   if (dialog.showModal) {
     for (const link of document.querySelectorAll('.figure')) {
       link.onclick = e => {
         if (e.metaKey || e.ctrlKey || e.shiftKey) return;
         e.preventDefault();
-        $('dialog img').src = link.href;
-        $('dialog img').alt = link.querySelector('img').alt;
+        const image = dialog.querySelector('img');
+        image.src = link.href;
+        image.alt = link.querySelector('img').alt;
         dialog.showModal();
       };
     }

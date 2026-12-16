@@ -7,7 +7,12 @@ en:
   projects: Projects
   theme: Dark mode
   email: Email
-  cv: "Curriculum vitae (PDF, opens in a new tab)"
+  cv: Preview CV
+  cv_short: CV
+  cv_download: Download PDF
+  cv_loading: Loading CV…
+  cv_error: "Preview unavailable. Use Download PDF to view the file."
+  cv_zoom: Zoom in
   news: News
   all_news: All news
   less_news: Show less
@@ -36,7 +41,12 @@ zh:
   projects: 项目
   theme: 深色模式
   email: 邮箱
-  cv: 简历（PDF，在新标签页打开）
+  cv: 预览简历
+  cv_short: 简历
+  cv_download: 下载 PDF
+  cv_loading: 正在加载简历…
+  cv_error: 暂时无法预览，请点击上方的「下载 PDF」查看简历。
+  cv_zoom: 放大简历
   news: 近况
   all_news: 全部动态
   less_news: 收起动态

@@ -1,7 +1,7 @@
 - title: "Self-Rewarding Sequential Monte Carlo for Masked Diffusion Language Models"
   authors: "Ziwei Luo, Ziqi Jin, Lei Wang, Lidong Bing, Thomas B. Schön"
   venue: "NeurIPS 2026"
-  topics: ["diffusion", "language"]
+  topics: ["selected", "diffusion", "language"]
   image: "sr-smc.jpg"
   paper: "https://arxiv.org/abs/2602.01849"
   project: "/sr-smc/"
@@ -42,7 +42,7 @@
 - title: "Controlling Vision-Language Models for Multi-Task Image Restoration"
   authors: "Ziwei Luo, Fredrik K. Gustafsson, Zheng Zhao, Jens Sjölund, Thomas B. Schön"
   venue: "ICLR 2024"
-  topics: ["vision", "language", "diffusion"]
+  topics: ["selected", "vision", "language", "diffusion"]
   image: "da-clip.png"
   paper: "https://arxiv.org/abs/2310.01018"
   project: "/daclip-uir/"
@@ -54,7 +54,7 @@
 - title: "Image Restoration with Mean-Reverting Stochastic Differential Equations"
   authors: "Ziwei Luo, Fredrik K. Gustafsson, Zheng Zhao, Jens Sjölund, Thomas B. Schön"
   venue: "ICML 2023"
-  topics: ["diffusion", "vision"]
+  topics: ["selected", "diffusion", "vision"]
   image: "ir-sde.png"
   paper: "https://arxiv.org/abs/2301.11699"
   project: "/ir-sde/"
@@ -86,7 +86,7 @@
 - title: "Deep Constrained Least Squares for Blind Image Super-Resolution"
   authors: "Ziwei Luo, Haibin Huang, Lei Yu, Youwei Li, Haoqiang Fan, Shuaicheng Liu"
   venue: "CVPR 2022"
-  topics: ["vision"]
+  topics: ["selected", "vision"]
   image: "DCLS.png"
   paper: "https://arxiv.org/pdf/2202.07508"
   code: "https://github.com/megvii-research/DCLS-SR"

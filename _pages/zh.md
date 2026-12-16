@@ -4,7 +4,7 @@ cv: /files/ziwei-luo-cv-zh.pdf
 lang: zh
 permalink: /zh/
 description: "罗梓巍，瑞典乌普萨拉大学机器学习博士生。研究方向包括概率机器学习、图像生成与复原、扩散语言模型和离线强化学习。"
-tagline: "智能从噪声中涌现。"
+tagline: "混沌之中，智慧自生。"
 research_interests: ["机器学习", "扩散模型"]
 location: 瑞典，乌普萨拉
 
@@ -21,6 +21,7 @@ news:
   - ["2022 年 3 月", "一篇论文被 **CVPR 2022** 接收。"]
 topics:
   all: 全部
+  selected: 精选
   diffusion: 扩散模型
   vision: 计算机视觉
   language: 语言模型
@@ -56,4 +57,4 @@ awards:
 
 我研究**概率机器学习**在视觉和语言中的应用。最近，我主要研究如何用扩散模型高效、可控地生成和复原图像，以及如何用掩码扩散模型进行语言建模。
 
-我曾在阿姆斯特丹大学访问，与 [Christian A. Naesseth](https://naesseth.github.io/) 合作研究少步图像生成。此前，我在旷视研究院与[刘帅成](http://www.liushuaicheng.org/)合作研究图像超分辨率，在成都信息工程大学与 [Jing Hu](https://jsjxy.cuit.edu.cn/info/1063/1806.htm)、[Xin Wang](https://scholar.google.com/citations?user=jUWx8fcAAAAJ) 和 [Siwei Lyu](https://cse.buffalo.edu/~siweilyu/) 合作研究医学图像配准。
+我曾在阿姆斯特丹大学访问，与 [Christian A. Naesseth](https://naesseth.github.io/) 合作研究少步图像生成。此前，我在旷视研究院与[刘帅成](http://www.liushuaicheng.org/)老师合作研究图像超分辨率，在成都信息工程大学与 [胡靖](https://jsjxy.cuit.edu.cn/info/1063/1806.htm)、[王昕](https://scholar.google.com/citations?user=jUWx8fcAAAAJ) 和 [呂思偉](https://cse.buffalo.edu/~siweilyu/) 老师合作研究医学图像配准。
