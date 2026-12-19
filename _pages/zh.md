@@ -9,6 +9,7 @@ research_interests: ["机器学习", "扩散模型"]
 location: 瑞典，乌普萨拉
 
 news:
+  - ["2026 年 12 月", "获提名加入 **[ELLIS 博士项目](https://ellis.eu/student/2026-ziwei-luo)**（学术方向）。"]
   - ["2026 年 10 月", "完成了在阿姆斯特丹大学 **[AMLab](https://amlab.science.uva.nl/)** 的访学。"]
   - ["2026 年 9 月", "两篇论文被 **NeurIPS 2026** 接收。"]
   - ["2026 年 8 月", "一篇论文被 **Transactions on Machine Learning Research** 接收。"]
@@ -54,7 +55,7 @@ awards:
   - ["2020", "国家奖学金"]
 ---
 
-我在瑞典[乌普萨拉大学](https://www.uu.se/en)攻读机器学习博士学位，导师是 [Thomas B. Schön](https://user.it.uu.se/~thosc112/)，联合导师是 [Jens Sjölund](https://jsjol.github.io/) 和 [Fredrik K. Gustafsson](https://www.fregu856.com/)。
+我是瑞典[乌普萨拉大学](https://www.uu.se/en)机器学习方向的 [ELLIS 博士生](https://ellis.eu/student/2026-ziwei-luo)，导师是 [Thomas B. Schön](https://user.it.uu.se/~thosc112/)，联合导师是 [Jens Sjölund](https://jsjol.github.io/) 和 [Fredrik K. Gustafsson](https://www.fregu856.com/)。
 
 我研究**概率机器学习**在视觉和语言中的应用。最近，我主要研究如何用扩散模型高效、可控地生成和复原图像，以及如何用掩码扩散模型进行语言建模。
 

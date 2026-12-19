@@ -10,6 +10,7 @@ redirect_from:
   - /preview/
 
 news:
+  - ["Dec 2026", "I was nominated to join the **[ELLIS PhD Program](https://ellis.eu/student/2026-ziwei-luo)** (Academic Track)."]
   - ["Oct 2026", "I completed a research visit to **[AMLab](https://amlab.science.uva.nl/)** at the University of Amsterdam."]
   - ["Sep 2026", "Two papers accepted at **NeurIPS 2026**."]
   - ["Aug 2026", "One paper accepted by **Transactions on Machine Learning Research**."]
@@ -55,7 +56,7 @@ awards:
   - ["2020", "National Scholarship"]
 ---
 
-I’m a PhD student in Machine Learning at [Uppsala University](https://www.uu.se/en), supervised by [Thomas B. Schön](https://user.it.uu.se/~thosc112/) and co-supervised by [Jens Sjölund](https://jsjol.github.io/) and [Fredrik K. Gustafsson](https://www.fregu856.com/).
+I’m an [ELLIS PhD student](https://ellis.eu/student/2026-ziwei-luo) in Machine Learning at [Uppsala University](https://www.uu.se/en), supervised by [Thomas B. Schön](https://user.it.uu.se/~thosc112/) and co-supervised by [Jens Sjölund](https://jsjol.github.io/) and [Fredrik K. Gustafsson](https://www.fregu856.com/).
 
 I study **probabilistic machine learning** for vision and language. My recent work explores efficient, controllable diffusion models for image generation and restoration, and masked diffusion models for language modeling.
 
