@@ -10,7 +10,7 @@ redirect_from:
   - /preview/
 
 news:
-  - ["Dec 2026", "I was nominated to join the **[ELLIS PhD Program](https://ellis.eu/student/2026-ziwei-luo)** (Academic Track)."]
+  - ["Dec 2026", "I joined the **[ELLIS PhD Program](https://ellis.eu/student/2026-ziwei-luo)** (Academic Track)."]
   - ["Oct 2026", "I completed a research visit to **[AMLab](https://amlab.science.uva.nl/)** at the University of Amsterdam."]
   - ["Sep 2026", "Two papers accepted at **NeurIPS 2026**."]
   - ["Aug 2026", "One paper accepted by **Transactions on Machine Learning Research**."]
@@ -47,6 +47,7 @@ service:
   - ["Earlier teaching", "Foundations of Computer Science at Chengdu University of Information Technology"]
 
 awards:
+  - ["2026", "Nominated and selected for the ELLIS PhD Program (Academic Track)."]
   - ["2024", "NeurIPS Top Reviewer"]
   - ["2024", "Fifth place in the NTIRE Restore Any Image Model in the Wild Challenge"]
   - ["2023", "Second place in the NTIRE Shadow Removal Challenge, first on perceptual scores"]
